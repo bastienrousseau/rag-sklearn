@@ -6,12 +6,12 @@
     "recall@10": 1.0,
     "recall@20": 1.0,
     "MRR": 0.9464285714285714,
-    "latence_ms": 51.284703571419804
+    "latence_ms": 60.08695982142858
   },
   "rows": [
     {
       "id": "q01",
-      "question": "Quelle différence entre GridSearchCV et RandomizedSearchCV ?",
+      "question": "Quelle diffÃ©rence entre GridSearchCV et RandomizedSearchCV ?",
       "rank": 1,
       "top3": [
         "grid_search.rst",
@@ -31,7 +31,7 @@
     },
     {
       "id": "q03",
-      "question": "J'ai plusieurs mesures par patient, pourquoi on me conseille GroupKFold plutôt qu'un KFold classique ?",
+      "question": "J'ai plusieurs mesures par patient, pourquoi on me conseille GroupKFold plutÃ´t qu'un KFold classique ?",
       "rank": 1,
       "top3": [
         "cross_validation.rst",
@@ -51,7 +51,7 @@
     },
     {
       "id": "q05",
-      "question": "Pour calibrer un classifieur, c'est quoi la différence entre la méthode sigmoid et isotonic ?",
+      "question": "Pour calibrer un classifieur, c'est quoi la diffÃ©rence entre la mÃ©thode sigmoid et isotonic ?",
       "rank": 1,
       "top3": [
         "calibration.rst",
@@ -71,7 +71,7 @@
     },
     {
       "id": "q07",
-      "question": "Est-ce que la PCA de scikit-learn standardise les données toute seule ? Et à quoi sert whiten ?",
+      "question": "Est-ce que la PCA de scikit-learn standardise les donnÃ©es toute seule ? Et Ã  quoi sert whiten ?",
       "rank": 1,
       "top3": [
         "decomposition.rst",
@@ -91,7 +91,7 @@
     },
     {
       "id": "q09",
-      "question": "Comment évaluer un clustering quand je n'ai pas les vraies étiquettes ?",
+      "question": "Comment Ã©valuer un clustering quand je n'ai pas les vraies Ã©tiquettes ?",
       "rank": 1,
       "top3": [
         "clustering.rst",
@@ -131,7 +131,7 @@
     },
     {
       "id": "q13",
-      "question": "Comment je change un paramètre d'une étape précise dans un Pipeline ?",
+      "question": "Comment je change un paramÃ¨tre d'une Ã©tape prÃ©cise dans un Pipeline ?",
       "rank": 1,
       "top3": [
         "compose.rst",
@@ -151,7 +151,7 @@
     },
     {
       "id": "q15",
-      "question": "J'ai des NaN dans mes données, est-ce que HistGradientBoostingClassifier va planter ?",
+      "question": "J'ai des NaN dans mes donnÃ©es, est-ce que HistGradientBoostingClassifier va planter ?",
       "rank": 1,
       "top3": [
         "ensemble.rst",
@@ -171,7 +171,7 @@
     },
     {
       "id": "q17",
-      "question": "Je travaille sur des séries temporelles, comment faire une validation croisée sans utiliser le futur ?",
+      "question": "Je travaille sur des sÃ©ries temporelles, comment faire une validation croisÃ©e sans utiliser le futur ?",
       "rank": 1,
       "top3": [
         "cross_validation.rst",
@@ -191,7 +191,7 @@
     },
     {
       "id": "q19",
-      "question": "Mon arbre de décision surapprend, comment le pruner ?",
+      "question": "Mon arbre de dÃ©cision surapprend, comment le pruner ?",
       "rank": 1,
       "top3": [
         "tree.rst",
@@ -241,7 +241,7 @@
     },
     {
       "id": "q24",
-      "question": "Comment choisir automatiquement le bon nombre de features avec de la validation croisée ?",
+      "question": "Comment choisir automatiquement le bon nombre de features avec de la validation croisÃ©e ?",
       "rank": 1,
       "top3": [
         "feature_selection.rst",
@@ -261,7 +261,7 @@
     },
     {
       "id": "q26",
-      "question": "Explique moi simplement le fonctionnement de la validation croisée",
+      "question": "Explique moi simplement le fonctionnement de la validation croisÃ©e",
       "rank": 2,
       "top3": [
         "linear_model.rst",
