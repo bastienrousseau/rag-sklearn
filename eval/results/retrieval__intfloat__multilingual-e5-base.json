@@ -1,12 +1,12 @@
 {
   "model": "intfloat/multilingual-e5-base",
   "metrics": {
-    "recall@1": 0.92,
+    "recall@1": 0.8928571428571429,
     "recall@5": 1.0,
     "recall@10": 1.0,
     "recall@20": 1.0,
-    "MRR": 0.96,
-    "latence_ms": 74.46370800000295
+    "MRR": 0.9464285714285714,
+    "latence_ms": 51.284703571419804
   },
   "rows": [
     {
@@ -257,6 +257,36 @@
         "preprocessing.rst",
         "neural_networks_supervised.rst",
         "unsupervised_reduction.rst"
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "Explique moi simplement le fonctionnement de la validation croisée",
+      "rank": 2,
+      "top3": [
+        "linear_model.rst",
+        "cross_validation.rst",
+        "cross_validation.rst"
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "Comment fonctionne un processus gaussien?",
+      "rank": 1,
+      "top3": [
+        "gaussian_process.rst",
+        "gaussian_process.rst",
+        "gaussian_process.rst"
+      ]
+    },
+    {
+      "id": "q28",
+      "question": "How to use SGD on clean data?",
+      "rank": 1,
+      "top3": [
+        "sgd.rst",
+        "sgd.rst",
+        "sgd.rst"
       ]
     }
   ]
