@@ -38,3 +38,14 @@ Fichier : `eval/questions_v2.jsonl`. Il contient les 28 questions relues, inchan
 - q35 : `outlier_detection.rst#Outlier Detection` (définition seulement)
 - q35 : `clustering.rst#DBSCAN` (marque des outliers, mais c'est un outil de clustering)
 - q35 : `covariance.rst#Robust Covariance Estimation` (ne dit pas comment faire)
+
+## Règle de choix du modèle : e5-base ou bge-m3 (écrite avant toute mesure de bge-m3)
+
+bge-m3 remplace e5-base si, sur les 35 questions avec réponse de `eval/questions_v2.jsonl`, les deux conditions sont remplies :
+
+1. Il a une bonne section dans le top 20 pour plus de questions qu'e5-base (référence : 29/35).
+2. Son MRR est au moins égal à celui d'e5-base (référence : 0,655, comparé sans arrondi).
+
+Sinon, on garde e5-base.
+
+Limite : le même jeu sert à choisir le modèle et à l'évaluer. Le score du modèle retenu peut donc être un peu optimiste.
