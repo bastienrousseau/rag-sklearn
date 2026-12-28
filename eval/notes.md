@@ -49,3 +49,11 @@ bge-m3 remplace e5-base si, sur les 35 questions avec réponse de `eval/question
 Sinon, on garde e5-base.
 
 Limite : le même jeu sert à choisir le modèle et à l'évaluer. Le score du modèle retenu peut donc être un peu optimiste.
+
+### Décision (28/12/2026) : bge-m3 remplace e5-base
+
+Les deux conditions sont remplies : 33/35 contre 29/35 dans le top 20, MRR de 0,699 contre 0,655.
+
+- Top 20 : 4 gains (q29, q32, q34, q35) et 0 perte. Test des signes bilatéral : p = 0,125, donc non significatif.
+- Latence environ 3 fois plus élevée (`eval/results/latence__questions_v2.json`).
+- q30 et q33 sont toujours hors du top 20.
