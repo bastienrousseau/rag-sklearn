@@ -5,7 +5,3 @@ transformers==5.27.0
 torch==2.15.0
 faiss-cpu==1.16.1
 numpy==2.4.6
-
-# Notebooks
-ipykernel==7.4.0
-nbconvert==7.17.2
