@@ -120,9 +120,12 @@ def chunk_file(path):
 
 
 def main():
+    paths = sorted(RAW_DIR.glob("*.rst"))
+    if not paths:  # don't overwrite chunks.jsonl with an empty file
+        raise SystemExit(f"No .rst files in {RAW_DIR.relative_to(ROOT)}: copy scikit-learn/doc/modules/*.rst there first.")
     count = 0
     with OUT_FILE.open("w", encoding="utf-8") as out:
-        for path in sorted(RAW_DIR.glob("*.rst")):
+        for path in paths:
             for n, chunk in enumerate(chunk_file(path)):
                 record = {"id": f"{path.stem}-{n:03d}", "source": path.name, **chunk}
                 out.write(json.dumps(record, ensure_ascii=False) + "\n")
