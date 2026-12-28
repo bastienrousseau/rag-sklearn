@@ -1,12 +1,12 @@
 {
   "model": "intfloat/multilingual-e5-base",
   "metrics": {
-    "recall@1": 0.8928571428571429,
+    "recall@1": 0.9285714285714286,
     "recall@5": 1.0,
     "recall@10": 1.0,
     "recall@20": 1.0,
-    "MRR": 0.9464285714285714,
-    "latence_ms": 60.08695982142858
+    "MRR": 0.9583333333333334,
+    "latence_ms": 49.82208482142862
   },
   "rows": [
     {
@@ -25,8 +25,8 @@
       "rank": 1,
       "top3": [
         "cross_validation.rst",
-        "cross_validation.rst",
-        "classification_threshold.rst"
+        "preprocessing.rst",
+        "cross_validation.rst"
       ]
     },
     {
@@ -75,7 +75,7 @@
       "rank": 1,
       "top3": [
         "decomposition.rst",
-        "cross_decomposition.rst",
+        "decomposition.rst",
         "array_api.rst"
       ]
     },
@@ -86,7 +86,7 @@
       "top3": [
         "linear_model.rst",
         "linear_model.rst",
-        "linear_model.rst"
+        "decomposition.rst"
       ]
     },
     {
@@ -112,11 +112,11 @@
     {
       "id": "q11",
       "question": "Mon dataset a pas mal de valeurs aberrantes, quel scaler je devrais utiliser ?",
-      "rank": 2,
+      "rank": 3,
       "top3": [
-        "calibration.rst",
-        "preprocessing.rst",
-        "model_evaluation.rst"
+        "model_evaluation.rst",
+        "model_evaluation.rst",
+        "preprocessing.rst"
       ]
     },
     {
@@ -175,8 +175,8 @@
       "rank": 1,
       "top3": [
         "cross_validation.rst",
-        "linear_model.rst",
-        "cross_validation.rst"
+        "array_api.rst",
+        "cross_decomposition.rst"
       ]
     },
     {
@@ -205,7 +205,7 @@
       "rank": 1,
       "top3": [
         "df_output_transform.rst",
-        "preprocessing.rst",
+        "df_output_transform.rst",
         "df_output_transform.rst"
       ]
     },
@@ -215,8 +215,8 @@
       "rank": 1,
       "top3": [
         "compose.rst",
-        "grid_search.rst",
-        "model_evaluation.rst"
+        "compose.rst",
+        "grid_search.rst"
       ]
     },
     {
@@ -226,7 +226,7 @@
       "top3": [
         "ensemble.rst",
         "ensemble.rst",
-        "impute.rst"
+        "ensemble.rst"
       ]
     },
     {
@@ -245,7 +245,7 @@
       "rank": 1,
       "top3": [
         "feature_selection.rst",
-        "linear_model.rst",
+        "array_api.rst",
         "feature_selection.rst"
       ]
     },
@@ -255,18 +255,18 @@
       "rank": 1,
       "top3": [
         "preprocessing.rst",
-        "neural_networks_supervised.rst",
-        "unsupervised_reduction.rst"
+        "decomposition.rst",
+        "decomposition.rst"
       ]
     },
     {
       "id": "q26",
       "question": "Explique moi simplement le fonctionnement de la validation croisée",
-      "rank": 2,
+      "rank": 1,
       "top3": [
-        "linear_model.rst",
         "cross_validation.rst",
-        "cross_validation.rst"
+        "cross_validation.rst",
+        "calibration.rst"
       ]
     },
     {
@@ -286,7 +286,7 @@
       "top3": [
         "sgd.rst",
         "sgd.rst",
-        "sgd.rst"
+        "neural_networks_supervised.rst"
       ]
     }
   ]

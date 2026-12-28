@@ -2,9 +2,12 @@
 
     python eval/eval_retrieval.py
     python eval/eval_retrieval.py --model BAAI/bge-m3
+    python eval/eval_retrieval.py --sections   # utilise eval/questions_section.jsonl
+    python eval/eval_retrieval.py --sections eval/questions_section_verifie.jsonl
 
 Une question est « trouvée » au rang r si un chunk de l'un de ses fichiers
-sources apparaît en position r. Les pièges (sources vides) sont ignorés ici :
+sources apparaît en position r. Avec --sections, il faut la bonne section
+(« fichier.rst#Titre de section »), pas seulement le bon fichier. Les pièges (sources vides) sont ignorés ici :
 ils serviront à évaluer la génération (« je ne sais pas »).
 """
 import argparse
@@ -17,13 +20,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # retri
 from retriever import MODEL_NAME, Retriever
 
 QUESTIONS_FILE = Path("eval/questions.jsonl")
+SECTIONS_FILE = Path("eval/questions_section.jsonl")
 RESULTS_DIR = Path("eval/results")
 KS = (1, 5, 10, 20)
 
 
-def first_hit_rank(results, sources):
+def key(r, sections):
+    return f"{r['source']}#{r['section']}" if sections else r["source"]
+
+
+def first_hit_rank(results, sources, sections=False):
     for rank, r in enumerate(results, start=1):
-        if r["source"] in sources:
+        if key(r, sections) in sources:
             return rank
     return None
 
@@ -31,9 +39,11 @@ def first_hit_rank(results, sources):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=MODEL_NAME)
+    ap.add_argument("--sections", nargs="?", const=SECTIONS_FILE, type=Path, metavar="FICHIER",
+                    help="évaluer au niveau section (par défaut eval/questions_section.jsonl)")
     args = ap.parse_args()
 
-    with QUESTIONS_FILE.open(encoding="utf-8") as f:
+    with (args.sections or QUESTIONS_FILE).open(encoding="utf-8") as f:
         questions = [json.loads(line) for line in f if line.strip()]
     questions = [q for q in questions if q.get("sources")]
 
@@ -41,9 +51,9 @@ def main():
     rows, t0 = [], time.perf_counter()
     for q in questions:
         results = retriever.search(q["question"], k=max(KS))
-        rank = first_hit_rank(results, set(q["sources"]))
+        rank = first_hit_rank(results, set(q["sources"]), args.sections)
         rows.append({"id": q["id"], "question": q["question"], "rank": rank,
-                     "top3": [r["source"] for r in results[:3]]})
+                     "top3": [key(r, args.sections) for r in results[:3]]})
     latency_ms = (time.perf_counter() - t0) / len(questions) * 1000
 
     n = len(rows)
@@ -51,7 +61,8 @@ def main():
     metrics["MRR"] = sum(1 / r["rank"] for r in rows if r["rank"]) / n
     metrics["latence_ms"] = latency_ms
 
-    print(f"\nModèle : {args.model}  ({n} questions)")
+    level = "section" if args.sections else "fichier"
+    print(f"\nModèle : {args.model}  ({n} questions, niveau {level})")
     for name, value in metrics.items():
         print(f"  {name:<11} {value:.2f}" if name != "latence_ms" else f"  {name:<11} {value:.0f} ms")
 
@@ -62,8 +73,9 @@ def main():
             print(f"  [{r['id']}] rang={r['rank']}  {r['question']}\n      top3 = {r['top3']}")
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"retrieval__{args.model.replace('/', '__')}.json"
-    out.write_text(json.dumps({"model": args.model, "metrics": metrics, "rows": rows},
+    suffix = f"__{args.sections.stem}" if args.sections else ""
+    out = RESULTS_DIR / f"retrieval__{args.model.replace('/', '__')}{suffix}.json"
+    out.write_text(json.dumps({"model": args.model, "level": level, "metrics": metrics, "rows": rows},
                               ensure_ascii=False, indent=2))
     print(f"\nRésultats détaillés -> {out}")
 

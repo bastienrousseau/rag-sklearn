@@ -1,0 +1,530 @@
+2	array_api.rst#Array API support (experimental)
+2	array_api.rst#Common estimator checks (for developers)
+3	array_api.rst#Enabling array API support
+5	array_api.rst#Estimators
+2	array_api.rst#Example usage
+2	array_api.rst#Input and output array type handling
+1	array_api.rst#Meta-estimators
+3	array_api.rst#Metrics
+1	array_api.rst#Moving estimators between devices
+1	array_api.rst#Note on MPS device support
+1	array_api.rst#Note on XPU device support
+1	array_api.rst#Note on device support for ``float64``
+2	array_api.rst#Scoring functions
+1	array_api.rst#Support for array API compatible inputs
+1	array_api.rst#Supported array libraries
+1	array_api.rst#Tools
+3	biclustering.rst#Biclustering
+2	biclustering.rst#Biclustering evaluation
+5	biclustering.rst#Mathematical formulation
+1	biclustering.rst#Spectral Biclustering
+1	biclustering.rst#Spectral Co-Clustering
+1	calibration.rst#Calibrating a classifier
+7	calibration.rst#Calibration curves
+2	calibration.rst#Isotonic
+1	calibration.rst#Multiclass support
+2	calibration.rst#Probability calibration
+2	calibration.rst#Sigmoid
+2	calibration.rst#Temperature Scaling
+5	calibration.rst#Usage
+1	classification_threshold.rst#
+1	classification_threshold.rst#Examples
+1	classification_threshold.rst#Important notes regarding the internal cross-validation
+1	classification_threshold.rst#Manually setting the decision threshold
+2	classification_threshold.rst#Options to tune the decision threshold
+1	classification_threshold.rst#Post-tuning the decision threshold
+4	classification_threshold.rst#Tuning the decision threshold for class prediction
+1	classification_threshold.rst#Visualizing thresholds
+3	clustering.rst#Adding connectivity constraints
+4	clustering.rst#Affinity Propagation
+5	clustering.rst#BIRCH
+2	clustering.rst#Bisecting K-Means
+3	clustering.rst#Calinski-Harabasz Index
+2	clustering.rst#Clustering
+1	clustering.rst#Clustering performance evaluation
+2	clustering.rst#Contingency Matrix
+7	clustering.rst#DBSCAN
+3	clustering.rst#Davies-Bouldin Index
+2	clustering.rst#Different label assignment strategies
+1	clustering.rst#Different linkage type: Ward, complete, average, and single linkage
+4	clustering.rst#Fowlkes-Mallows scores
+1	clustering.rst#HDBSCAN
+3	clustering.rst#Hierarchical Clustering
+3	clustering.rst#Hierarchical clustering
+6	clustering.rst#Homogeneity, completeness and V-measure
+6	clustering.rst#K-means
+1	clustering.rst#Low-level parallelism
+3	clustering.rst#Mean Shift
+2	clustering.rst#Mini Batch K-Means
+7	clustering.rst#Mutual Information based scores
+2	clustering.rst#Mutual Reachability Graph
+5	clustering.rst#OPTICS
+4	clustering.rst#Overview of clustering methods
+3	clustering.rst#Pair Confusion Matrix
+6	clustering.rst#Rand index
+2	clustering.rst#Silhouette Coefficient
+1	clustering.rst#Spectral Clustering Graphs
+3	clustering.rst#Spectral clustering
+1	clustering.rst#Varying the metric
+1	clustering.rst#Visualization of cluster hierarchy
+4	compose.rst#Caching transformers: avoid repeated computation
+9	compose.rst#ColumnTransformer for heterogeneous data
+1	compose.rst#FeatureUnion: composite feature spaces
+2	compose.rst#Pipeline: chaining estimators
+2	compose.rst#Pipelines and composite estimators
+4	compose.rst#Transforming target in regression
+7	compose.rst#Usage
+1	compose.rst#Visualizing Composite Estimators
+2	covariance.rst#Basic shrinkage
+1	covariance.rst#Covariance estimation
+1	covariance.rst#Empirical covariance
+2	covariance.rst#Ledoit-Wolf shrinkage
+2	covariance.rst#Minimum Covariance Determinant
+1	covariance.rst#Oracle Approximating Shrinkage
+1	covariance.rst#Robust Covariance Estimation
+3	covariance.rst#Sparse inverse covariance
+1	cross_decomposition.rst#Canonical Correlation Analysis
+3	cross_decomposition.rst#Cross decomposition
+5	cross_decomposition.rst#PLSCanonical
+1	cross_decomposition.rst#PLSRegression
+1	cross_decomposition.rst#PLSSVD
+2	cross_validation.rst#A note on shuffling
+4	cross_validation.rst#Computing cross-validated metrics
+1	cross_validation.rst#Cross validation and model selection
+1	cross_validation.rst#Cross validation iterators
+1	cross_validation.rst#Cross validation of time series data
+1	cross_validation.rst#Cross-validation iterators for grouped data
+1	cross_validation.rst#Cross-validation iterators for i.i.d. data
+2	cross_validation.rst#Cross-validation iterators with stratification based on class labels
+5	cross_validation.rst#Cross-validation: evaluating estimator performance
+2	cross_validation.rst#Group K-fold
+2	cross_validation.rst#Group Shuffle Split
+2	cross_validation.rst#K-fold
+2	cross_validation.rst#Leave One Group Out
+2	cross_validation.rst#Leave One Out (LOO)
+1	cross_validation.rst#Leave P Groups Out
+1	cross_validation.rst#Leave P Out (LPO)
+2	cross_validation.rst#Obtaining predictions by cross-validation
+4	cross_validation.rst#Permutation test score
+1	cross_validation.rst#Predefined fold-splits / Validation-sets
+2	cross_validation.rst#Random permutations cross-validation a.k.a. Shuffle & Split
+1	cross_validation.rst#Repeated K-Fold
+3	cross_validation.rst#Stratified K-fold
+1	cross_validation.rst#Stratified Shuffle Split
+3	cross_validation.rst#StratifiedGroupKFold
+3	cross_validation.rst#The cross_validate function and multiple metric evaluation
+2	cross_validation.rst#Time Series Split
+2	cross_validation.rst#Using cross-validation iterators to split train and test
+3	decomposition.rst#Choice of solver for Kernel PCA
+1	decomposition.rst#Decomposing signals in components (matrix factorization problems)
+1	decomposition.rst#Exact Kernel PCA
+2	decomposition.rst#Exact PCA and probabilistic interpretation
+4	decomposition.rst#Factor Analysis
+2	decomposition.rst#Generic dictionary learning
+2	decomposition.rst#Incremental PCA
+1	decomposition.rst#Independent component analysis (ICA)
+5	decomposition.rst#Latent Dirichlet Allocation (LDA)
+1	decomposition.rst#Mini-batch Non Negative Matrix Factorization
+2	decomposition.rst#Mini-batch dictionary learning
+3	decomposition.rst#NMF with a beta-divergence
+5	decomposition.rst#NMF with the Frobenius norm
+3	decomposition.rst#PCA using randomized SVD
+2	decomposition.rst#Sparse coding with a precomputed dictionary
+4	decomposition.rst#Sparse principal components analysis (SparsePCA and MiniBatchSparsePCA)
+4	decomposition.rst#Truncated singular value decomposition and latent semantic analysis
+1	density.rst#Density Estimation
+3	density.rst#Density Estimation: Histograms
+5	density.rst#Kernel Density Estimation
+5	df_output_transform.rst#Introducing the `set_output` API
+1	df_output_transform.rst#Pandas/Polars Output for Transformers with `set_output` API
+2	df_output_transform.rst#Propagation of Feature Names
+3	ensemble.rst#AdaBoost
+4	ensemble.rst#Bagging meta-estimator
+4	ensemble.rst#Categorical Features Support
+2	ensemble.rst#Controlling the tree size
+1	ensemble.rst#Ensembles: Gradient boosting, random forests, bagging, voting, stacking
+2	ensemble.rst#Extremely Randomized Trees
+2	ensemble.rst#Feature importance evaluation
+2	ensemble.rst#Fitting additional trees
+2	ensemble.rst#Fitting additional weak-learners
+2	ensemble.rst#Gradient-boosted trees
+4	ensemble.rst#GradientBoostingClassifier and GradientBoostingRegressor
+2	ensemble.rst#Histogram-Based Gradient Boosting
+2	ensemble.rst#Interaction constraints
+3	ensemble.rst#Interpretation with feature importance
+2	ensemble.rst#Loss Functions
+1	ensemble.rst#Low-level parallelism
+1	ensemble.rst#Majority Class Labels (Majority/Hard Voting)
+5	ensemble.rst#Mathematical formulation
+2	ensemble.rst#Missing values support
+3	ensemble.rst#Monotonic Constraints
+1	ensemble.rst#Parallelization
+3	ensemble.rst#Parameters
+5	ensemble.rst#Random Forests
+2	ensemble.rst#Random forests and other randomized tree ensembles
+2	ensemble.rst#Sample weight support
+1	ensemble.rst#Shrinkage via learning rate
+6	ensemble.rst#Stacked generalization
+2	ensemble.rst#Subsampling
+2	ensemble.rst#Totally Random Trees Embedding
+12	ensemble.rst#Usage
+1	ensemble.rst#Voting Classifier
+1	ensemble.rst#Voting Regressor
+2	ensemble.rst#Weighted Average Probabilities (Soft Voting)
+3	ensemble.rst#Why it's faster
+1	feature_extraction.rst#Applications and examples
+4	feature_extraction.rst#Common Vectorizer usage
+1	feature_extraction.rst#Connectivity graph of an image
+5	feature_extraction.rst#Customizing the vectorizer classes
+7	feature_extraction.rst#Decoding text files
+1	feature_extraction.rst#Feature extraction
+5	feature_extraction.rst#Feature hashing
+1	feature_extraction.rst#Image feature extraction
+4	feature_extraction.rst#Limitations of the Bag of Words representation
+5	feature_extraction.rst#Loading features from dicts
+3	feature_extraction.rst#Patch extraction
+1	feature_extraction.rst#Sparsity
+1	feature_extraction.rst#Text feature extraction
+7	feature_extraction.rst#Tf–idf term weighting
+2	feature_extraction.rst#The Bag of Words representation
+2	feature_extraction.rst#Using stop words
+6	feature_extraction.rst#Vectorizing a large text corpus with the hashing trick
+1	feature_selection.rst#
+1	feature_selection.rst#Feature selection
+1	feature_selection.rst#Feature selection as part of a pipeline
+1	feature_selection.rst#Feature selection using SelectFromModel
+3	feature_selection.rst#L1-based feature selection
+2	feature_selection.rst#Recursive feature elimination
+2	feature_selection.rst#Removing features with low variance
+2	feature_selection.rst#Sequential Feature Selection
+1	feature_selection.rst#Tree-based feature selection
+3	feature_selection.rst#Univariate feature selection
+1	gaussian_process.rst#Basic kernels
+1	gaussian_process.rst#Dot-Product kernel
+1	gaussian_process.rst#Exp-Sine-Squared kernel
+5	gaussian_process.rst#Gaussian Process Classification (GPC)
+4	gaussian_process.rst#Gaussian Process Regression (GPR)
+1	gaussian_process.rst#Gaussian Processes
+1	gaussian_process.rst#Gaussian process classification (GPC) on iris dataset
+1	gaussian_process.rst#Illustration of GPC on the XOR dataset
+1	gaussian_process.rst#Kernel operators
+9	gaussian_process.rst#Kernels for Gaussian Processes
+3	gaussian_process.rst#Matérn kernel
+1	gaussian_process.rst#Probabilistic predictions with GPC
+1	gaussian_process.rst#Radial basis function (RBF) kernel
+1	gaussian_process.rst#Rational quadratic kernel
+1	gaussian_process.rst#References
+1	grid_search.rst#
+3	grid_search.rst#Aggressive elimination of candidates
+4	grid_search.rst#Analyzing results with the `cv_results_` attribute
+2	grid_search.rst#Composite estimators and parameter spaces
+2	grid_search.rst#Exhaustive Grid Search
+1	grid_search.rst#Information Criterion
+1	grid_search.rst#Model selection: development and evaluation
+1	grid_search.rst#Model specific cross-validation
+1	grid_search.rst#Out of Bag Estimates
+1	grid_search.rst#Parallelism
+3	grid_search.rst#Randomized Parameter Optimization
+1	grid_search.rst#Robustness to failure
+16	grid_search.rst#Searching for optimal parameters with successive halving
+1	grid_search.rst#Specifying an objective metric
+1	grid_search.rst#Specifying multiple metrics for evaluation
+3	grid_search.rst#Tuning the hyper-parameters of an estimator
+2	impute.rst#Convergence and diminishing returns
+1	impute.rst#Estimators that handle NaN values
+1	impute.rst#Flexibility of IterativeImputer
+4	impute.rst#Imputation of missing values
+1	impute.rst#Keeping the number of features constant
+5	impute.rst#Marking imputed values
+2	impute.rst#Multiple vs. Single Imputation
+2	impute.rst#Multivariate feature imputation
+2	impute.rst#Nearest neighbors imputation
+3	impute.rst#Univariate feature imputation
+1	impute.rst#Univariate vs. Multivariate Imputation
+1	isotonic.rst#Isotonic regression
+2	kernel_approximation.rst#Additive Chi Squared Kernel
+2	kernel_approximation.rst#Kernel Approximation
+2	kernel_approximation.rst#Mathematical Details
+4	kernel_approximation.rst#Nystroem Method for Kernel Approximation
+3	kernel_approximation.rst#Polynomial Kernel Approximation via Tensor Sketch
+3	kernel_approximation.rst#Radial Basis Function Kernel
+1	kernel_approximation.rst#Skewed Chi Squared Kernel
+3	kernel_ridge.rst#Kernel ridge regression
+1	lda_qda.rst#Dimensionality reduction using Linear Discriminant Analysis
+3	lda_qda.rst#Estimation algorithms
+2	lda_qda.rst#LDA
+1	lda_qda.rst#Linear and Quadratic Discriminant Analysis
+2	lda_qda.rst#Mathematical formulation of LDA dimensionality reduction
+1	lda_qda.rst#Mathematical formulation of the LDA and QDA classifiers
+1	lda_qda.rst#QDA
+3	lda_qda.rst#Shrinkage and Covariance Estimator
+3	learning_curve.rst#Learning curve
+4	learning_curve.rst#Validation curve
+2	learning_curve.rst#Validation curves: plotting scores to evaluate models
+3	linear_model.rst#AIC and BIC criteria
+2	linear_model.rst#Automatic Relevance Determination - ARD
+2	linear_model.rst#Bayesian Regression
+3	linear_model.rst#Bayesian Ridge Regression
+3	linear_model.rst#Binary Case
+2	linear_model.rst#Classification
+1	linear_model.rst#Comparison with the regularization parameter of SVM
+3	linear_model.rst#Coordinate descent with gap safe screening rules
+5	linear_model.rst#Differences between solvers
+3	linear_model.rst#Different scenario and useful concepts
+4	linear_model.rst#Elastic-Net
+6	linear_model.rst#Generalized Linear Models
+2	linear_model.rst#Huber Regression
+2	linear_model.rst#Information-criteria based model selection
+2	linear_model.rst#LARS Lasso
+3	linear_model.rst#Lasso
+2	linear_model.rst#Least Angle Regression
+2	linear_model.rst#Linear Models
+2	linear_model.rst#Logistic regression
+2	linear_model.rst#Multi-task Elastic-Net
+2	linear_model.rst#Multi-task Lasso
+5	linear_model.rst#Multinomial Case
+1	linear_model.rst#Non-Negative Least Squares
+3	linear_model.rst#Ordinary Least Squares
+2	linear_model.rst#Orthogonal Matching Pursuit (OMP)
+1	linear_model.rst#Passive Aggressive Algorithms
+1	linear_model.rst#Perceptron
+5	linear_model.rst#Polynomial regression: extending linear models with basis functions
+3	linear_model.rst#Quantile Regression
+3	linear_model.rst#RANSAC: RANdom SAmple Consensus
+6	linear_model.rst#Regression
+1	linear_model.rst#Robustness regression: outliers and modeling errors
+1	linear_model.rst#Setting the regularization parameter
+1	linear_model.rst#Setting the regularization parameter: leave-one-out Cross-Validation
+6	linear_model.rst#Solvers
+1	linear_model.rst#Stochastic Gradient Descent - SGD
+2	linear_model.rst#Theil-Sen estimator: generalized-median-based estimator
+3	linear_model.rst#Usage
+1	linear_model.rst#Using cross-validation
+1	manifold.rst#
+2	manifold.rst#Hessian Eigenmapping
+2	manifold.rst#Introduction
+3	manifold.rst#Isomap
+2	manifold.rst#Local Tangent Space Alignment
+2	manifold.rst#Locally Linear Embedding
+1	manifold.rst#Manifold learning
+3	manifold.rst#Modified Locally Linear Embedding
+6	manifold.rst#Multi-dimensional Scaling (MDS)
+2	manifold.rst#Spectral Embedding
+2	manifold.rst#Tips on practical use
+8	manifold.rst#t-distributed Stochastic Neighbor Embedding (t-SNE)
+2	metrics.rst#Chi-squared kernel
+1	metrics.rst#Cosine similarity
+1	metrics.rst#Laplacian kernel
+1	metrics.rst#Linear kernel
+3	metrics.rst#Pairwise metrics, Affinities and Kernels
+1	metrics.rst#Polynomial kernel
+1	metrics.rst#RBF kernel
+1	metrics.rst#Sigmoid kernel
+6	mixture.rst#Gaussian Mixture
+1	mixture.rst#Gaussian mixture models
+3	mixture.rst#The Dirichlet Process
+8	mixture.rst#Variational Bayesian Gaussian Mixture
+1	model_evaluation.rst#
+2	model_evaluation.rst#Accuracy score
+3	model_evaluation.rst#Adapting predefined metrics via `make_scorer`
+4	model_evaluation.rst#Balanced accuracy score
+2	model_evaluation.rst#Binary case
+4	model_evaluation.rst#Binary classification
+4	model_evaluation.rst#Brier score loss
+1	model_evaluation.rst#Callable scorers
+6	model_evaluation.rst#Class likelihood ratios
+2	model_evaluation.rst#Classification metrics
+1	model_evaluation.rst#Classification report
+1	model_evaluation.rst#Clustering metrics
+1	model_evaluation.rst#Cohen's kappa
+3	model_evaluation.rst#Confusion matrix
+2	model_evaluation.rst#Coverage error
+4	model_evaluation.rst#Creating a custom scorer object
+3	model_evaluation.rst#Detection error tradeoff (DET)
+4	model_evaluation.rst#Dummy estimators
+4	model_evaluation.rst#D² score
+3	model_evaluation.rst#D² score for classification
+3	model_evaluation.rst#Explained variance score
+3	model_evaluation.rst#From binary to multiclass and multilabel
+2	model_evaluation.rst#Hamming loss
+3	model_evaluation.rst#Hinge loss
+2	model_evaluation.rst#Jaccard similarity coefficient score
+3	model_evaluation.rst#Label ranking average precision
+3	model_evaluation.rst#Log loss
+3	model_evaluation.rst#Matthews correlation coefficient
+1	model_evaluation.rst#Max error
+3	model_evaluation.rst#Mean Poisson, Gamma, and Tweedie deviances
+2	model_evaluation.rst#Mean absolute error
+3	model_evaluation.rst#Mean absolute percentage error
+2	model_evaluation.rst#Mean squared error
+2	model_evaluation.rst#Mean squared logarithmic error
+1	model_evaluation.rst#Median absolute error
+3	model_evaluation.rst#Multi-class case
+2	model_evaluation.rst#Multi-label case
+5	model_evaluation.rst#Multi-label confusion matrix
+8	model_evaluation.rst#Multiclass and multilabel classification
+1	model_evaluation.rst#Multilabel ranking metrics
+3	model_evaluation.rst#Normalized Discounted Cumulative Gain
+2	model_evaluation.rst#Pinball loss
+3	model_evaluation.rst#Precision, recall and F-measures
+2	model_evaluation.rst#Ranking loss
+2	model_evaluation.rst#Receiver operating characteristic (ROC)
+2	model_evaluation.rst#Regression metrics
+3	model_evaluation.rst#R² score, the coefficient of determination
+2	model_evaluation.rst#Scoring API overview
+6	model_evaluation.rst#String name scorers
+1	model_evaluation.rst#The ``scoring`` parameter: defining model evaluation rules
+2	model_evaluation.rst#Top-k accuracy score
+2	model_evaluation.rst#Using multiple metric evaluation
+4	model_evaluation.rst#Visual evaluation of regression models
+8	model_evaluation.rst#Which scoring function should I use?
+2	model_evaluation.rst#Zero one loss
+2	multiclass.rst#ClassifierChain
+1	multiclass.rst#MultiOutputClassifier
+2	multiclass.rst#MultiOutputRegressor
+6	multiclass.rst#Multiclass and multioutput algorithms
+2	multiclass.rst#Multiclass classification
+4	multiclass.rst#Multiclass-multioutput classification
+1	multiclass.rst#Multilabel classification
+2	multiclass.rst#Multioutput regression
+2	multiclass.rst#OneVsOneClassifier
+2	multiclass.rst#OneVsRestClassifier
+3	multiclass.rst#OutputCodeClassifier
+1	multiclass.rst#RegressorChain
+5	multiclass.rst#Target format
+2	naive_bayes.rst#Bernoulli Naive Bayes
+2	naive_bayes.rst#Categorical Naive Bayes
+2	naive_bayes.rst#Complement Naive Bayes
+1	naive_bayes.rst#Gaussian Naive Bayes
+2	naive_bayes.rst#Multinomial Naive Bayes
+3	naive_bayes.rst#Naive Bayes
+1	naive_bayes.rst#Out-of-core naive Bayes model fitting
+9	neighbors.rst#Ball Tree
+1	neighbors.rst#Brute Force
+2	neighbors.rst#Classification
+1	neighbors.rst#Dimensionality reduction
+2	neighbors.rst#Finding the Nearest Neighbors
+1	neighbors.rst#Implementation
+3	neighbors.rst#K-D Tree
+2	neighbors.rst#KDTree and BallTree Classes
+2	neighbors.rst#Mathematical formulation
+1	neighbors.rst#Nearest Centroid Classifier
+3	neighbors.rst#Nearest Neighbors
+3	neighbors.rst#Nearest Neighbors Classification
+2	neighbors.rst#Nearest Neighbors Regression
+6	neighbors.rst#Nearest Neighbors Transformer
+1	neighbors.rst#Nearest Shrunken Centroid
+2	neighbors.rst#Neighborhood Components Analysis
+1	neighbors.rst#Training
+1	neighbors.rst#Transform
+1	neighbors.rst#Unsupervised Nearest Neighbors
+2	neural_networks_supervised.rst#Algorithms
+3	neural_networks_supervised.rst#Classification
+5	neural_networks_supervised.rst#Complexity
+1	neural_networks_supervised.rst#More control with warm_start
+3	neural_networks_supervised.rst#Multi-layer Perceptron
+1	neural_networks_supervised.rst#Neural network models (supervised)
+1	neural_networks_supervised.rst#Regression
+1	neural_networks_supervised.rst#Regularization
+2	neural_networks_supervised.rst#Tips on Practical Use
+1	neural_networks_unsupervised.rst#Bernoulli Restricted Boltzmann machines
+2	neural_networks_unsupervised.rst#Graphical model and parametrization
+1	neural_networks_unsupervised.rst#Neural network models (unsupervised)
+2	neural_networks_unsupervised.rst#Restricted Boltzmann machines
+3	neural_networks_unsupervised.rst#Stochastic Maximum Likelihood learning
+1	outlier_detection.rst#Fitting an elliptic envelope
+2	outlier_detection.rst#Isolation Forest
+3	outlier_detection.rst#Local Outlier Factor
+2	outlier_detection.rst#Novelty Detection
+5	outlier_detection.rst#Novelty and Outlier Detection
+1	outlier_detection.rst#Novelty detection with Local Outlier Factor
+1	outlier_detection.rst#Outlier Detection
+2	outlier_detection.rst#Overview of outlier detection methods
+1	outlier_detection.rst#Scaling up the One-Class SVM
+3	partial_dependence.rst#Computation methods
+4	partial_dependence.rst#Individual conditional expectation (ICE) plot
+1	partial_dependence.rst#Mathematical Definition
+1	partial_dependence.rst#Partial Dependence and Individual Conditional Expectation plots
+6	partial_dependence.rst#Partial dependence plots
+1	permutation_importance.rst#Misleading values on strongly correlated features
+1	permutation_importance.rst#Outline of the permutation importance algorithm
+8	permutation_importance.rst#Permutation feature importance
+2	permutation_importance.rst#Relation to impurity-based importance in trees
+1	pipeline.rst#
+3	preprocessing.rst#Centering kernel matrices
+2	preprocessing.rst#Custom transformers
+1	preprocessing.rst#Discretization
+11	preprocessing.rst#Encoding categorical features
+3	preprocessing.rst#Feature binarization
+1	preprocessing.rst#Generating polynomial features
+1	preprocessing.rst#Imputation of missing values
+8	preprocessing.rst#Infrequent categories
+3	preprocessing.rst#K-bins discretization
+4	preprocessing.rst#Mapping to a Gaussian distribution
+2	preprocessing.rst#Mapping to a Uniform distribution
+2	preprocessing.rst#Non-linear transformation
+3	preprocessing.rst#Normalization
+2	preprocessing.rst#Polynomial features
+1	preprocessing.rst#Preprocessing data
+1	preprocessing.rst#Scaling data with outliers
+3	preprocessing.rst#Scaling features to a range
+2	preprocessing.rst#Scaling sparse data
+4	preprocessing.rst#Spline transformer
+4	preprocessing.rst#Standardization, or mean removal and variance scaling
+5	preprocessing.rst#Target Encoder
+1	preprocessing_targets.rst#
+2	preprocessing_targets.rst#Label encoding
+1	preprocessing_targets.rst#LabelBinarizer
+2	preprocessing_targets.rst#MultiLabelBinarizer
+1	preprocessing_targets.rst#Transforming the prediction target (``y``)
+1	random_projection.rst#Gaussian random projection
+2	random_projection.rst#Inverse Transform
+1	random_projection.rst#Random Projection
+2	random_projection.rst#Sparse random projection
+2	random_projection.rst#The Johnson-Lindenstrauss lemma
+3	semi_supervised.rst#Label Propagation
+2	semi_supervised.rst#Self Training
+2	semi_supervised.rst#Semi-supervised learning
+6	sgd.rst#Classification
+1	sgd.rst#Complexity
+1	sgd.rst#Implementation details
+3	sgd.rst#Mathematical formulation
+3	sgd.rst#Online One-Class SVM
+2	sgd.rst#Regression
+3	sgd.rst#SGD
+3	sgd.rst#Stochastic Gradient Descent
+1	sgd.rst#Stochastic Gradient Descent for sparse data
+2	sgd.rst#Stopping criterion
+2	sgd.rst#Tips on Practical Use
+3	svm.rst#Classification
+1	svm.rst#Complexity
+3	svm.rst#Custom Kernels
+1	svm.rst#Density estimation, novelty detection
+1	svm.rst#Implementation details
+1	svm.rst#Kernel functions
+1	svm.rst#Mathematical formulation
+7	svm.rst#Multi-class classification
+1	svm.rst#Parameters of the RBF Kernel
+3	svm.rst#Regression
+5	svm.rst#SVC
+3	svm.rst#SVR
+3	svm.rst#Scores and probabilities
+2	svm.rst#Support Vector Machines
+5	svm.rst#Tips on Practical Use
+2	svm.rst#Unbalanced problems
+5	tree.rst#Classification
+2	tree.rst#Classification criteria
+3	tree.rst#Complexity
+4	tree.rst#Decision Trees
+3	tree.rst#Mathematical formulation
+2	tree.rst#Minimal Cost-Complexity Pruning
+3	tree.rst#Missing Values Support
+2	tree.rst#Multi-output problems
+1	tree.rst#Regression
+2	tree.rst#Regression criteria
+4	tree.rst#Tips on practical use
+3	tree.rst#Tree algorithms: ID3, C4.5, C5.0 and CART
+1	unsupervised_reduction.rst#Feature agglomeration
+1	unsupervised_reduction.rst#PCA: principal component analysis
+1	unsupervised_reduction.rst#Random projections
+1	unsupervised_reduction.rst#Unsupervised dimensionality reduction

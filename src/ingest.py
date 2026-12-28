@@ -15,6 +15,62 @@ MAX_CHARS = 1000  # roughly 300-400 tokens
 
 UNDERLINE = re.compile(r"^([=\-~^\"*+#`'])\1{2,}\s*$")
 
+# Blocks dropped with their indented body: images, citations, reference dropdowns.
+DROP_BLOCK = re.compile(r"^\s*\.\. (figure::|image::|\|[^|]+\| image::|\[[^\]]+\]|dropdown:: References)")
+# Rubrics followed by an unindented list of references or example links.
+DROP_RUBRIC = re.compile(r"^\s*\.\. rubric:: (References|Examples)\s*$")
+ROLE = re.compile(r":(?:[a-z]+:)?[a-z]+:`([^`]+)`")
+CITATION_REF = re.compile(r"\s?\[[^\]\s]+\]_")
+
+
+def indent(line):
+    return len(line) - len(line.lstrip())
+
+
+def role_text(match):
+    """:class:`~sklearn.svm.SVC` -> SVC, :ref:`Imputation <impute>` -> Imputation."""
+    content = match.group(1)
+    if content.startswith("sphx_glr"):
+        return ""  # link to a gallery example, no text worth keeping
+    label = re.match(r"(.*?)\s*<[^>]*>$", content, re.S)
+    if label and label.group(1):
+        return label.group(1)
+    return content.split(".")[-1] if content.startswith("~") else content
+
+
+def clean(text):
+    """Remove bibliography, example lists and images; turn Sphinx roles into plain text."""
+    lines, out, i = text.splitlines(), [], 0
+    image_subs = set()
+    while i < len(lines):
+        line = lines[i]
+        if DROP_BLOCK.match(line):
+            sub = re.match(r"^\s*\.\. (\|[^|]+\|) image::", line)
+            if sub:
+                image_subs.add(sub.group(1))
+            base = indent(line)
+            i += 1
+            while i < len(lines) and (not lines[i].strip() or indent(lines[i]) > base):
+                i += 1
+            continue
+        if DROP_RUBRIC.match(line):
+            i += 1
+            # skip the list/citations that follow, stop at the next normal paragraph
+            while i < len(lines) and (
+                not lines[i].strip()
+                or indent(lines[i]) > 0
+                or re.match(r"([*-] |\.\. \[)", lines[i])
+            ):
+                i += 1
+            continue
+        out.append(line)
+        i += 1
+    text = "\n".join(out)
+    for sub in image_subs:
+        text = text.replace(sub, "")
+    text = ROLE.sub(role_text, text)
+    return CITATION_REF.sub("", text)
+
 
 def split_sections(text):
     """Yield (title, body) pairs, cutting at RST headings."""
@@ -55,7 +111,7 @@ def pack(paragraphs, max_chars):
 
 
 def chunk_file(path):
-    for title, body in split_sections(path.read_text(encoding="utf-8")):
+    for title, body in split_sections(clean(path.read_text(encoding="utf-8"))):
         paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
         # drop RST labels like ".. _impute:" that carry no content
         paragraphs = [p for p in paragraphs if not re.fullmatch(r"\.\. _[^:]+:", p)]
@@ -74,5 +130,30 @@ def main():
     print(f"Wrote {count} chunks to {OUT_FILE.relative_to(ROOT)}")
 
 
+def _self_check():
+    sample = """Intro uses :class:`~sklearn.svm.SVC` and :ref:`Imputation <impute>` [1]_.
+
+.. figure:: img.png
+   :align: center
+
+.. rubric:: Examples
+
+* :ref:`sphx_glr_auto_examples_x.py`
+
+Kept paragraph.
+
+.. rubric:: References
+
+.. [1] Some paper.
+   Journal, 2020.
+"""
+    cleaned = clean(sample)
+    assert cleaned.startswith("Intro uses SVC and Imputation."), cleaned
+    assert "Kept paragraph." in cleaned
+    for gone in ("figure", "rubric", "sphx_glr", "Some paper", "[1]", ":ref:"):
+        assert gone not in cleaned, (gone, cleaned)
+
+
 if __name__ == "__main__":
+    _self_check()
     main()
