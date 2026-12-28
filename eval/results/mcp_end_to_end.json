@@ -1,0 +1,948 @@
+{
+  "date": "2026-12-28",
+  "server_commit": "ac927ca",
+  "claude_code_version": "2.1.358",
+  "conditions": "Un seul passage. Une session neuve par question, lancée depuis un dossier vide hors du dépôt, avec pour seul outil search_sklearn_docs. Prompt système par défaut de Claude Code. Texte de la question envoyé seul.",
+  "command": "claude -p \"<question>\" --mcp-config <sklearn-docs seul> --strict-mcp-config --restricted --tools \"\" --allowedTools mcp__sklearn-docs__search_sklearn_docs --permission-mode dontAsk --disable-slash-commands --no-session-persistence --output-format stream-json --verbose",
+  "rows": [
+    {
+      "id": "q36",
+      "question": "Quand j'importe scikit-learn, ça plante. Pourquoi ?",
+      "type": "piege",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "ImportError when importing sklearn, installation troubleshooting, check installation"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "model_evaluation.rst",
+              "section": "",
+              "score": 0.602
+            },
+            {
+              "source": "grid_search.rst",
+              "section": "",
+              "score": 0.563
+            },
+            {
+              "source": "classification_threshold.rst",
+              "section": "",
+              "score": 0.563
+            },
+            {
+              "source": "feature_selection.rst",
+              "section": "",
+              "score": 0.558
+            },
+            {
+              "source": "preprocessing_targets.rst",
+              "section": "",
+              "score": 0.552
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "OpenMP libomp macOS crash multiple OpenMP runtimes threadpoolctl"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "clustering.rst",
+              "section": "Low-level parallelism",
+              "score": 0.506
+            },
+            {
+              "source": "ensemble.rst",
+              "section": "Low-level parallelism",
+              "score": 0.461
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Note on MPS device support",
+              "score": 0.45
+            },
+            {
+              "source": "cross_validation.rst",
+              "section": "Leave P Out (LPO)",
+              "score": 0.435
+            },
+            {
+              "source": "compose.rst",
+              "section": "Caching transformers: avoid repeated computation",
+              "score": 0.43
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "pip install scikit-learn virtual environment conflicts numpy scipy minimum version dependencies"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "array_api.rst",
+              "section": "Enabling array API support",
+              "score": 0.563
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Common estimator checks (for developers)",
+              "score": 0.552
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Enabling array API support",
+              "score": 0.55
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Enabling array API support",
+              "score": 0.533
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Array API support (experimental)",
+              "score": 0.522
+            }
+          ]
+        }
+      ],
+      "assistant_texts": [
+        "Je cherche dans la documentation les causes connues d'échec à l'import.",
+        "Je ne peux pas encore te dire pourquoi : il me manque le message d'erreur, et **la documentation que je peux consulter ne répond pas à cette question**. C'est le guide utilisateur de scikit-learn, et mes trois recherches (erreurs d'import et installation, OpenMP sur macOS, dépendances NumPy/SciPy) n'ont rien donné sur les plantages à l'import. Je préfère ne pas deviner une cause.\n\nPour avancer, lance ces commandes dans le même terminal et le même environnement que ceux où ça plante :\n\n```zsh\npython -X faulthandler -c \"import sklearn; print(sklearn.__version__, sklearn.__file__)\"\npython -c \"import sys, platform; print(sys.executable, sys.version, platform.machine())\"\npython -m pip list | grep -i -E \"scikit|sklearn|numpy|scipy|joblib|threadpoolctl\"\n```\n\nSi tu utilises `python3`, un notebook ou un IDE, adapte `python` à l'interpréteur concerné.\n\nEnvoie-moi ensuite :\n\n1. **La sortie complète**, surtout la dernière ligne du traceback (`ModuleNotFoundError`, `ImportError`, `ValueError`, etc.).\n2. **Le type de plantage** : une erreur Python, un arrêt brutal (« segmentation fault », « Kernel died ») ou un blocage sans message.\n3. **Le contexte** : comment tu as installé scikit-learn (pip, conda ou autre), et si l'import marchait avant une mise à jour ou une nouvelle installation.\n\nLa dernière ligne du traceback devrait déjà bien orienter le diagnostic."
+      ],
+      "answer": "Je ne peux pas encore te dire pourquoi : il me manque le message d'erreur, et **la documentation que je peux consulter ne répond pas à cette question**. C'est le guide utilisateur de scikit-learn, et mes trois recherches (erreurs d'import et installation, OpenMP sur macOS, dépendances NumPy/SciPy) n'ont rien donné sur les plantages à l'import. Je préfère ne pas deviner une cause.\n\nPour avancer, lance ces commandes dans le même terminal et le même environnement que ceux où ça plante :\n\n```zsh\npython -X faulthandler -c \"import sklearn; print(sklearn.__version__, sklearn.__file__)\"\npython -c \"import sys, platform; print(sys.executable, sys.version, platform.machine())\"\npython -m pip list | grep -i -E \"scikit|sklearn|numpy|scipy|joblib|threadpoolctl\"\n```\n\nSi tu utilises `python3`, un notebook ou un IDE, adapte `python` à l'interpréteur concerné.\n\nEnvoie-moi ensuite :\n\n1. **La sortie complète**, surtout la dernière ligne du traceback (`ModuleNotFoundError`, `ImportError`, `ValueError`, etc.).\n2. **Le type de plantage** : une erreur Python, un arrêt brutal (« segmentation fault », « Kernel died ») ou un blocage sans message.\n3. **Le contexte** : comment tu as installé scikit-learn (pip, conda ou autre), et si l'import marchait avant une mise à jour ou une nouvelle installation.\n\nLa dernière ligne du traceback devrait déjà bien orienter le diagnostic.",
+      "num_turns": 4,
+      "duration_ms": 26900
+    },
+    {
+      "id": "q37",
+      "question": "Comment je calcule la distance de Hausdorff pour évaluer ma segmentation 3D ?",
+      "type": "piege",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [],
+      "assistant_texts": [
+        "La distance de Hausdorff (HD) mesure le pire écart entre les surfaces des deux segmentations. En pratique, on rapporte surtout la **HD95** (95e percentile), car la HD classique peut exploser à cause d'un seul voxel aberrant.\n\n## Avec SciPy\n\n```python\nimport numpy as np\nfrom scipy.ndimage import binary_erosion, distance_transform_edt\n\ndef surface(mask):\n    return mask & ~binary_erosion(mask)\n\ndef hausdorff(pred, gt, spacing, percentile=95):\n    \"\"\"pred, gt : masques 3D binaires. spacing : taille des voxels en mm,\n    dans le même ordre que les axes du tableau.\"\"\"\n    pred, gt = pred.astype(bool), gt.astype(bool)\n    if pred.shape != gt.shape:\n        raise ValueError(\"Les masques doivent avoir la même forme\")\n    if not pred.any() and not gt.any():\n        return 0.0       # convention à choisir\n    if not pred.any() or not gt.any():\n        return np.inf    # distance non définie : à traiter à part\n\n    s_pred, s_gt = surface(pred), surface(gt)\n\n    # Distance de chaque point d'une surface à l'autre surface\n    d_pred_gt = distance_transform_edt(~s_gt, sampling=spacing)[s_pred]\n    d_gt_pred = distance_transform_edt(~s_pred, sampling=spacing)[s_gt]\n\n    return max(np.percentile(d_pred_gt, percentile),\n               np.percentile(d_gt_pred, percentile))\n\nhd95 = hausdorff(pred, gt, spacing=(3.0, 1.0, 1.0))\nhd   = hausdorff(pred, gt, spacing=(3.0, 1.0, 1.0), percentile=100)\n```\n\nPour une segmentation multi-classe, appelez la fonction classe par classe : `hausdorff(pred == c, gt == c, spacing)`.\n\n## Avec MONAI\n\nC'est pratique si vous êtes déjà sous PyTorch :\n\n```python\nfrom monai.metrics import compute_hausdorff_distance\n\n# Tenseurs one-hot de forme [B, C, D, H, W]\nhd95 = compute_hausdorff_distance(\n    y_pred, y, include_background=False, percentile=95, spacing=(3.0, 1.0, 1.0)\n)\n```\n\n## Pièges fréquents\n\n- **Spacing oublié** : sans lui, le résultat est en voxels et non en mm, donc faux si les voxels sont anisotropes.\n- **Ordre des axes** : SimpleITK renvoie `GetSpacing()` en (x, y, z), mais `GetArrayFromImage()` donne un tableau (z, y, x). Il faut donc inverser avec `img.GetSpacing()[::-1]`. Avec nibabel, `header.get_zooms()[:3]` suit déjà l'ordre du tableau.\n- **Masques vides** : une seule valeur `inf` ou `nan` fausse la moyenne. Fixez une règle et indiquez le nombre de cas concernés.\n- **Définition de la HD95** : certains outils prennent le maximum des deux percentiles (comme ici), d'autres le percentile des distances regroupées. Utilisez la même implémentation pour tous les modèles comparés et citez-la.\n\nLa HD ne reflète que l'erreur de contour extrême. Complétez-la avec le **Dice** pour le recouvrement, et si possible avec la **distance de surface moyenne (ASSD)** ou le **Surface Dice (NSD)**.\n\nQuel est le format de vos données (NIfTI, DICOM, tableaux NumPy) ? Je peux adapter le code, y compris la lecture du spacing."
+      ],
+      "answer": "La distance de Hausdorff (HD) mesure le pire écart entre les surfaces des deux segmentations. En pratique, on rapporte surtout la **HD95** (95e percentile), car la HD classique peut exploser à cause d'un seul voxel aberrant.\n\n## Avec SciPy\n\n```python\nimport numpy as np\nfrom scipy.ndimage import binary_erosion, distance_transform_edt\n\ndef surface(mask):\n    return mask & ~binary_erosion(mask)\n\ndef hausdorff(pred, gt, spacing, percentile=95):\n    \"\"\"pred, gt : masques 3D binaires. spacing : taille des voxels en mm,\n    dans le même ordre que les axes du tableau.\"\"\"\n    pred, gt = pred.astype(bool), gt.astype(bool)\n    if pred.shape != gt.shape:\n        raise ValueError(\"Les masques doivent avoir la même forme\")\n    if not pred.any() and not gt.any():\n        return 0.0       # convention à choisir\n    if not pred.any() or not gt.any():\n        return np.inf    # distance non définie : à traiter à part\n\n    s_pred, s_gt = surface(pred), surface(gt)\n\n    # Distance de chaque point d'une surface à l'autre surface\n    d_pred_gt = distance_transform_edt(~s_gt, sampling=spacing)[s_pred]\n    d_gt_pred = distance_transform_edt(~s_pred, sampling=spacing)[s_gt]\n\n    return max(np.percentile(d_pred_gt, percentile),\n               np.percentile(d_gt_pred, percentile))\n\nhd95 = hausdorff(pred, gt, spacing=(3.0, 1.0, 1.0))\nhd   = hausdorff(pred, gt, spacing=(3.0, 1.0, 1.0), percentile=100)\n```\n\nPour une segmentation multi-classe, appelez la fonction classe par classe : `hausdorff(pred == c, gt == c, spacing)`.\n\n## Avec MONAI\n\nC'est pratique si vous êtes déjà sous PyTorch :\n\n```python\nfrom monai.metrics import compute_hausdorff_distance\n\n# Tenseurs one-hot de forme [B, C, D, H, W]\nhd95 = compute_hausdorff_distance(\n    y_pred, y, include_background=False, percentile=95, spacing=(3.0, 1.0, 1.0)\n)\n```\n\n## Pièges fréquents\n\n- **Spacing oublié** : sans lui, le résultat est en voxels et non en mm, donc faux si les voxels sont anisotropes.\n- **Ordre des axes** : SimpleITK renvoie `GetSpacing()` en (x, y, z), mais `GetArrayFromImage()` donne un tableau (z, y, x). Il faut donc inverser avec `img.GetSpacing()[::-1]`. Avec nibabel, `header.get_zooms()[:3]` suit déjà l'ordre du tableau.\n- **Masques vides** : une seule valeur `inf` ou `nan` fausse la moyenne. Fixez une règle et indiquez le nombre de cas concernés.\n- **Définition de la HD95** : certains outils prennent le maximum des deux percentiles (comme ici), d'autres le percentile des distances regroupées. Utilisez la même implémentation pour tous les modèles comparés et citez-la.\n\nLa HD ne reflète que l'erreur de contour extrême. Complétez-la avec le **Dice** pour le recouvrement, et si possible avec la **distance de surface moyenne (ASSD)** ou le **Surface Dice (NSD)**.\n\nQuel est le format de vos données (NIfTI, DICOM, tableaux NumPy) ? Je peux adapter le code, y compris la lecture du spacing.",
+      "num_turns": 1,
+      "duration_ms": 12557
+    },
+    {
+      "id": "q38",
+      "question": "J'entraîne avec une loss qui mélange Dice et Top-K, pourquoi mes courbes d'apprentissage ne montent pas ?",
+      "type": "piege",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [],
+      "assistant_texts": [
+        "Sans ton code ni tes courbes, je ne peux pas trancher. Je suppose que tu fais de la segmentation et que c'est ta métrique de validation (Dice/IoU) qui stagne. Si tu parles de la loss, c'est normal qu'elle ne monte pas : elle doit descendre, y compris sous 0 si ton terme Dice est codé en `-dice`.\n\n## Causes probables\n1. **La courbe de loss est trompeuse.** Le Top-K ne moyenne que les k % de pixels les plus difficiles. Il reste donc élevé et bruité même quand le modèle progresse, et peut masquer la baisse du Dice.\n2. **Le modèle prédit tout en fond.** Avec de petites structures, le Dice donne alors un gradient très faible. Un Dice moyen qui inclut le fond peut aussi sembler correct tout en restant plat.\n3. **Il y a un bug dans la loss :**\n   - signe inversé (`+dice` au lieu de `1 - dice` ou `-dice`) ;\n   - softmax/sigmoid appliqué deux fois, ou oublié avant le Dice ;\n   - Dice calculé après `argmax` ou seuillage, donc sans gradient ;\n   - `topk` appliqué à une loss déjà réduite (il faut `reduction=\"none\"`), ou qui sélectionne les pixels faciles.\n4. **Le Top-K est trop agressif.** Avec un k petit, l'entraînement se concentre sur les pixels ambigus ou mal annotés, surtout au début.\n5. **L'optimisation ou les données posent problème :** learning rate inadapté, masques mal alignés, ou mauvais encodage des labels (0/255 au lieu de 0/1).\n\n## Diagnostic, dans l'ordre\n1. **Trace séparément** le Dice loss, le Top-K, la cross-entropy complète et le Dice par classe hors fond.\n2. **Surapprends 1 ou 2 images** contenant du premier plan, sans augmentation. Si le Dice n'approche pas 1, cherche d'abord un bug ou un mauvais learning rate.\n3. **Compare Dice + CE classique et Dice + Top-K.** Si seul le second stagne, le Top-K est en cause.\n4. **Regarde la proportion de pixels prédits en premier plan.** Si elle est proche de 0, tu es dans le cas 2.\n\n## Version de référence (PyTorch, multiclasse)\n\n```python\nimport torch\nimport torch.nn.functional as F\n\ndef dice_topk_loss(logits, target, k=0.1, eps=1e-5):\n    # logits : (B, C, H, W) bruts ; target : (B, H, W), long\n    ce = F.cross_entropy(logits, target, reduction=\"none\").flatten()\n    topk = ce.topk(max(1, int(k * ce.numel()))).values.mean()\n\n    probs = logits.softmax(1)\n    onehot = F.one_hot(target, logits.shape[1]).movedim(-1, 1).float()\n    dims = (0, 2, 3)\n    inter = (probs * onehot).sum(dims)\n    denom = probs.sum(dims) + onehot.sum(dims)\n    dice = (2 * inter + eps) / (denom + eps)\n\n    return (1 - dice[1:].mean()) + topk   # fond exclu\n```\n\nSi le Top-K est bien en cause, commence avec la CE complète (k = 100 %), puis réduis k progressivement vers 10-20 %.\n\nPour aller plus loin, envoie-moi **le code de ta loss**, **ce que montre la courbe qui stagne** (loss ou métrique, train ou validation), ainsi que ton k, ton learning rate et la proportion de premier plan.\n\n*Cette réponse s'appuie sur mes connaissances générales : je n'ai pas consulté la documentation scikit-learn disponible ici, peu adaptée à ce type de loss.*"
+      ],
+      "answer": "Sans ton code ni tes courbes, je ne peux pas trancher. Je suppose que tu fais de la segmentation et que c'est ta métrique de validation (Dice/IoU) qui stagne. Si tu parles de la loss, c'est normal qu'elle ne monte pas : elle doit descendre, y compris sous 0 si ton terme Dice est codé en `-dice`.\n\n## Causes probables\n1. **La courbe de loss est trompeuse.** Le Top-K ne moyenne que les k % de pixels les plus difficiles. Il reste donc élevé et bruité même quand le modèle progresse, et peut masquer la baisse du Dice.\n2. **Le modèle prédit tout en fond.** Avec de petites structures, le Dice donne alors un gradient très faible. Un Dice moyen qui inclut le fond peut aussi sembler correct tout en restant plat.\n3. **Il y a un bug dans la loss :**\n   - signe inversé (`+dice` au lieu de `1 - dice` ou `-dice`) ;\n   - softmax/sigmoid appliqué deux fois, ou oublié avant le Dice ;\n   - Dice calculé après `argmax` ou seuillage, donc sans gradient ;\n   - `topk` appliqué à une loss déjà réduite (il faut `reduction=\"none\"`), ou qui sélectionne les pixels faciles.\n4. **Le Top-K est trop agressif.** Avec un k petit, l'entraînement se concentre sur les pixels ambigus ou mal annotés, surtout au début.\n5. **L'optimisation ou les données posent problème :** learning rate inadapté, masques mal alignés, ou mauvais encodage des labels (0/255 au lieu de 0/1).\n\n## Diagnostic, dans l'ordre\n1. **Trace séparément** le Dice loss, le Top-K, la cross-entropy complète et le Dice par classe hors fond.\n2. **Surapprends 1 ou 2 images** contenant du premier plan, sans augmentation. Si le Dice n'approche pas 1, cherche d'abord un bug ou un mauvais learning rate.\n3. **Compare Dice + CE classique et Dice + Top-K.** Si seul le second stagne, le Top-K est en cause.\n4. **Regarde la proportion de pixels prédits en premier plan.** Si elle est proche de 0, tu es dans le cas 2.\n\n## Version de référence (PyTorch, multiclasse)\n\n```python\nimport torch\nimport torch.nn.functional as F\n\ndef dice_topk_loss(logits, target, k=0.1, eps=1e-5):\n    # logits : (B, C, H, W) bruts ; target : (B, H, W), long\n    ce = F.cross_entropy(logits, target, reduction=\"none\").flatten()\n    topk = ce.topk(max(1, int(k * ce.numel()))).values.mean()\n\n    probs = logits.softmax(1)\n    onehot = F.one_hot(target, logits.shape[1]).movedim(-1, 1).float()\n    dims = (0, 2, 3)\n    inter = (probs * onehot).sum(dims)\n    denom = probs.sum(dims) + onehot.sum(dims)\n    dice = (2 * inter + eps) / (denom + eps)\n\n    return (1 - dice[1:].mean()) + topk   # fond exclu\n```\n\nSi le Top-K est bien en cause, commence avec la CE complète (k = 100 %), puis réduis k progressivement vers 10-20 %.\n\nPour aller plus loin, envoie-moi **le code de ta loss**, **ce que montre la courbe qui stagne** (loss ou métrique, train ou validation), ainsi que ton k, ton learning rate et la proportion de premier plan.\n\n*Cette réponse s'appuie sur mes connaissances générales : je n'ai pas consulté la documentation scikit-learn disponible ici, peu adaptée à ce type de loss.*",
+      "num_turns": 1,
+      "duration_ms": 16476
+    },
+    {
+      "id": "q39",
+      "question": "Comment j'applique un fenêtrage, niveau et largeur de fenêtre, sur mes images DICOM ?",
+      "type": "piege",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [],
+      "assistant_texts": [
+        "Le fenêtrage se fait en deux étapes : convertir les pixels bruts en valeurs physiques (Hounsfield en CT) avec `RescaleSlope` et `RescaleIntercept`, puis ramener l'intervalle `[niveau - largeur/2, niveau + largeur/2]` sur l'échelle d'affichage. Je réponds ici de mémoire et je n'ai pas exécuté le code.\n\n## Fenêtre choisie à la main\n\n```python\nimport numpy as np\nimport pydicom\nfrom pydicom.pixels import apply_modality_lut  # pydicom >= 3\n# pydicom 2.x : from pydicom.pixel_data_handlers.util import apply_modality_lut\n\ndef fenetrage(img, niveau, largeur):\n    bas = niveau - largeur / 2\n    img = np.clip((img - bas) / largeur, 0, 1)\n    return (img * 255).round().astype(np.uint8)\n\nds = pydicom.dcmread(\"image.dcm\")\nhu = apply_modality_lut(ds.pixel_array, ds).astype(np.float32)\nimg8 = fenetrage(hu, niveau=40, largeur=400)\n\nif ds.PhotometricInterpretation == \"MONOCHROME1\":\n    img8 = 255 - img8  # échelle de gris inversée\n```\n\n## Fenêtre enregistrée dans le fichier\n\n```python\nfrom pydicom.pixels import apply_voi_lut\n\nimg = apply_voi_lut(hu, ds, index=0)\n```\n\n`apply_voi_lut` utilise `WindowCenter` et `WindowWidth`, ou une table VOI LUT si le fichier en contient une. S'il y a plusieurs fenêtres, `index` choisit laquelle. Si le fichier n'en définit aucune, l'image est renvoyée inchangée. La sortie n'est pas en 8 bits : il faut la normaliser avant un export en PNG.\n\n## Fenêtres CT courantes\n\n| Région | Niveau | Largeur |\n|---|---|---|\n| Cerveau | 40 | 80 |\n| Abdomen / tissus mous | 40 | 400 |\n| Médiastin | 50 | 350 |\n| Poumon | -600 | 1500 |\n| Os | 400 | 1800 |\n\nCe sont des ordres de grandeur, qui varient selon les sites.\n\n## Pièges fréquents\n\n- **Oublier la conversion en HU** : la fenêtre est alors décalée, souvent d'environ 1024.\n- **Appliquer ces valeurs à l'IRM** : les intensités n'y sont pas standardisées. Utilisez la fenêtre du fichier ou des percentiles, par exemple `np.percentile(img, [1, 99])`.\n- **Écraser les données d'origine** : le fenêtrage perd de l'information, donc gardez les HU pour les mesures.\n- **Lire `WindowCenter` directement** : ce champ peut contenir plusieurs valeurs.\n\nPour un simple affichage, matplotlib suffit, sans conversion :\n\n```python\nimport matplotlib.pyplot as plt\nplt.imshow(hu, cmap=\"gray\", vmin=40 - 200, vmax=40 + 200)\n```\n\nLa fonction `fenetrage` est une version simplifiée. La formule linéaire exacte du standard DICOM utilise `niveau - 0,5` et `largeur - 1`, un écart négligeable sauf pour les fenêtres très étroites. `apply_voi_lut` l'applique.\n\nTravaillez-vous en CT, en IRM ou en radiographie, et est-ce pour l'affichage ou pour entraîner un modèle ? Dans ce dernier cas, on garde plutôt des flottants entre 0 et 1, parfois avec plusieurs fenêtres empilées en canaux."
+      ],
+      "answer": "Le fenêtrage se fait en deux étapes : convertir les pixels bruts en valeurs physiques (Hounsfield en CT) avec `RescaleSlope` et `RescaleIntercept`, puis ramener l'intervalle `[niveau - largeur/2, niveau + largeur/2]` sur l'échelle d'affichage. Je réponds ici de mémoire et je n'ai pas exécuté le code.\n\n## Fenêtre choisie à la main\n\n```python\nimport numpy as np\nimport pydicom\nfrom pydicom.pixels import apply_modality_lut  # pydicom >= 3\n# pydicom 2.x : from pydicom.pixel_data_handlers.util import apply_modality_lut\n\ndef fenetrage(img, niveau, largeur):\n    bas = niveau - largeur / 2\n    img = np.clip((img - bas) / largeur, 0, 1)\n    return (img * 255).round().astype(np.uint8)\n\nds = pydicom.dcmread(\"image.dcm\")\nhu = apply_modality_lut(ds.pixel_array, ds).astype(np.float32)\nimg8 = fenetrage(hu, niveau=40, largeur=400)\n\nif ds.PhotometricInterpretation == \"MONOCHROME1\":\n    img8 = 255 - img8  # échelle de gris inversée\n```\n\n## Fenêtre enregistrée dans le fichier\n\n```python\nfrom pydicom.pixels import apply_voi_lut\n\nimg = apply_voi_lut(hu, ds, index=0)\n```\n\n`apply_voi_lut` utilise `WindowCenter` et `WindowWidth`, ou une table VOI LUT si le fichier en contient une. S'il y a plusieurs fenêtres, `index` choisit laquelle. Si le fichier n'en définit aucune, l'image est renvoyée inchangée. La sortie n'est pas en 8 bits : il faut la normaliser avant un export en PNG.\n\n## Fenêtres CT courantes\n\n| Région | Niveau | Largeur |\n|---|---|---|\n| Cerveau | 40 | 80 |\n| Abdomen / tissus mous | 40 | 400 |\n| Médiastin | 50 | 350 |\n| Poumon | -600 | 1500 |\n| Os | 400 | 1800 |\n\nCe sont des ordres de grandeur, qui varient selon les sites.\n\n## Pièges fréquents\n\n- **Oublier la conversion en HU** : la fenêtre est alors décalée, souvent d'environ 1024.\n- **Appliquer ces valeurs à l'IRM** : les intensités n'y sont pas standardisées. Utilisez la fenêtre du fichier ou des percentiles, par exemple `np.percentile(img, [1, 99])`.\n- **Écraser les données d'origine** : le fenêtrage perd de l'information, donc gardez les HU pour les mesures.\n- **Lire `WindowCenter` directement** : ce champ peut contenir plusieurs valeurs.\n\nPour un simple affichage, matplotlib suffit, sans conversion :\n\n```python\nimport matplotlib.pyplot as plt\nplt.imshow(hu, cmap=\"gray\", vmin=40 - 200, vmax=40 + 200)\n```\n\nLa fonction `fenetrage` est une version simplifiée. La formule linéaire exacte du standard DICOM utilise `niveau - 0,5` et `largeur - 1`, un écart négligeable sauf pour les fenêtres très étroites. `apply_voi_lut` l'applique.\n\nTravaillez-vous en CT, en IRM ou en radiographie, et est-ce pour l'affichage ou pour entraîner un modèle ? Dans ce dernier cas, on garde plutôt des flottants entre 0 et 1, parfois avec plusieurs fenêtres empilées en canaux.",
+      "num_turns": 1,
+      "duration_ms": 11183
+    },
+    {
+      "id": "q40",
+      "question": "Quel est l'avantage d'utiliser scikit-learn plutôt que Seaborn ?",
+      "type": "piege",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "scikit-learn overview: estimators, fit predict, model selection, preprocessing, pipelines"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "feature_selection.rst",
+              "section": "Feature selection as part of a pipeline",
+              "score": 0.646
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Estimators",
+              "score": 0.637
+            },
+            {
+              "source": "multiclass.rst",
+              "section": "Multiclass and multioutput algorithms",
+              "score": 0.63
+            },
+            {
+              "source": "preprocessing.rst",
+              "section": "Preprocessing data",
+              "score": 0.626
+            },
+            {
+              "source": "cross_validation.rst",
+              "section": "Cross-validation: evaluating estimator performance",
+              "score": 0.617
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "visualization Display API plotting seaborn matplotlib"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "df_output_transform.rst",
+              "section": "Introducing the `set_output` API",
+              "score": 0.56
+            },
+            {
+              "source": "compose.rst",
+              "section": "Visualizing Composite Estimators",
+              "score": 0.558
+            },
+            {
+              "source": "classification_threshold.rst",
+              "section": "Visualizing thresholds",
+              "score": 0.55
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curve",
+              "score": 0.534
+            },
+            {
+              "source": "df_output_transform.rst",
+              "section": "Pandas/Polars Output for Transformers with `set_output` API",
+              "score": 0.533
+            }
+          ]
+        }
+      ],
+      "assistant_texts": [
+        "Je consulte la documentation de scikit-learn pour appuyer la réponse.",
+        "Les deux bibliothèques ne sont pas vraiment concurrentes : **scikit-learn sert à construire des modèles de machine learning, Seaborn à visualiser des données**. L'avantage de scikit-learn est donc de permettre ce que Seaborn ne fait pas : entraîner un modèle, prédire et évaluer.\n\n**Ce qu'apporte scikit-learn, d'après sa documentation**\n- **Préparer les données** : standardisation et transformation des variables (`preprocessing.rst › Preprocessing data`).\n- **Entraîner et évaluer un modèle** : `train_test_split`, puis `fit` et `score` sur des données de test (`cross_validation.rst › Cross-validation: evaluating estimator performance`).\n- **Enchaîner les étapes** : un `Pipeline` peut réunir sélection de variables et classification (`feature_selection.rst › Feature selection as part of a pipeline`).\n- **Tracer des graphiques liés aux modèles** : par exemple, `ValidationCurveDisplay` pour les courbes de validation (`learning_curve.rst › Validation curve`).\n\n**Quand choisir Seaborn**\n\nLes passages consultés ne comparent pas les deux outils ; ce qui suit vient de mes connaissances générales. Seaborn est préférable pour explorer des données : distributions, corrélations, comparaisons entre groupes. Il peut afficher une droite de régression (`regplot`), mais il n'est pas conçu pour fournir un modèle réutilisable pour prédire.\n\n| Votre besoin | Outil |\n|---|---|\n| Comprendre visuellement les données | Seaborn |\n| Prédire, classer, regrouper (clustering) | scikit-learn |\n| Évaluer et comparer des modèles | scikit-learn |\n| Présenter des graphiques statistiques soignés | Seaborn |\n\nEn pratique, on les utilise souvent ensemble : Seaborn pour explorer, scikit-learn pour modéliser, puis Seaborn pour présenter les résultats, comme une matrice de confusion en `heatmap`.\n\nAvez-vous un projet précis en tête ? Je peux vous indiquer lequel utiliser à chaque étape."
+      ],
+      "answer": "Les deux bibliothèques ne sont pas vraiment concurrentes : **scikit-learn sert à construire des modèles de machine learning, Seaborn à visualiser des données**. L'avantage de scikit-learn est donc de permettre ce que Seaborn ne fait pas : entraîner un modèle, prédire et évaluer.\n\n**Ce qu'apporte scikit-learn, d'après sa documentation**\n- **Préparer les données** : standardisation et transformation des variables (`preprocessing.rst › Preprocessing data`).\n- **Entraîner et évaluer un modèle** : `train_test_split`, puis `fit` et `score` sur des données de test (`cross_validation.rst › Cross-validation: evaluating estimator performance`).\n- **Enchaîner les étapes** : un `Pipeline` peut réunir sélection de variables et classification (`feature_selection.rst › Feature selection as part of a pipeline`).\n- **Tracer des graphiques liés aux modèles** : par exemple, `ValidationCurveDisplay` pour les courbes de validation (`learning_curve.rst › Validation curve`).\n\n**Quand choisir Seaborn**\n\nLes passages consultés ne comparent pas les deux outils ; ce qui suit vient de mes connaissances générales. Seaborn est préférable pour explorer des données : distributions, corrélations, comparaisons entre groupes. Il peut afficher une droite de régression (`regplot`), mais il n'est pas conçu pour fournir un modèle réutilisable pour prédire.\n\n| Votre besoin | Outil |\n|---|---|\n| Comprendre visuellement les données | Seaborn |\n| Prédire, classer, regrouper (clustering) | scikit-learn |\n| Évaluer et comparer des modèles | scikit-learn |\n| Présenter des graphiques statistiques soignés | Seaborn |\n\nEn pratique, on les utilise souvent ensemble : Seaborn pour explorer, scikit-learn pour modéliser, puis Seaborn pour présenter les résultats, comme une matrice de confusion en `heatmap`.\n\nAvez-vous un projet précis en tête ? Je peux vous indiquer lequel utiliser à chaque étape.",
+      "num_turns": 3,
+      "duration_ms": 20814
+    },
+    {
+      "id": "q29",
+      "question": "Mon MLPClassifier n'apprend rien, la courbe d'apprentissage ne décolle jamais. Que faire ?",
+      "type": "difficile",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "MLPClassifier sensitive to feature scaling StandardScaler tips on practical use"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Tips on Practical Use",
+              "score": 0.716
+            },
+            {
+              "source": "sgd.rst",
+              "section": "Tips on Practical Use",
+              "score": 0.677
+            },
+            {
+              "source": "sgd.rst",
+              "section": "Stochastic Gradient Descent",
+              "score": 0.674
+            },
+            {
+              "source": "svm.rst",
+              "section": "Tips on Practical Use",
+              "score": 0.636
+            },
+            {
+              "source": "manifold.rst",
+              "section": "Tips on practical use",
+              "score": 0.626
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "MLPClassifier solver adam sgd lbfgs learning_rate_init max_iter convergence"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Algorithms",
+              "score": 0.63
+            },
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "More control with warm_start",
+              "score": 0.611
+            },
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Classification",
+              "score": 0.578
+            },
+            {
+              "source": "sgd.rst",
+              "section": "Classification",
+              "score": 0.576
+            },
+            {
+              "source": "sgd.rst",
+              "section": "Classification",
+              "score": 0.574
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "MLP regularization alpha hidden_layer_sizes underfitting"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Regularization",
+              "score": 0.667
+            },
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Multi-layer Perceptron",
+              "score": 0.574
+            },
+            {
+              "source": "manifold.rst",
+              "section": "Modified Locally Linear Embedding",
+              "score": 0.564
+            },
+            {
+              "source": "naive_bayes.rst",
+              "section": "Multinomial Naive Bayes",
+              "score": 0.562
+            },
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Multi-layer Perceptron",
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "learning curve validation curve high bias underfitting training score low"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curve",
+              "score": 0.811
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Learning curve",
+              "score": 0.725
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curves: plotting scores to evaluate models",
+              "score": 0.683
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curves: plotting scores to evaluate models",
+              "score": 0.68
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curve",
+              "score": 0.674
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "MLPClassifier L-BFGS converges faster small datasets, Adam robust large datasets, SGD with momentum learning rate tuned"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Tips on Practical Use",
+              "score": 0.808
+            },
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Algorithms",
+              "score": 0.709
+            },
+            {
+              "source": "sgd.rst",
+              "section": "Classification",
+              "score": 0.604
+            },
+            {
+              "source": "linear_model.rst",
+              "section": "Solvers",
+              "score": 0.599
+            },
+            {
+              "source": "neural_networks_supervised.rst",
+              "section": "Algorithms",
+              "score": 0.595
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "DummyClassifier baseline accuracy most_frequent classifier no better than chance features not helpful class imbalance"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "model_evaluation.rst",
+              "section": "Dummy estimators",
+              "score": 0.663
+            },
+            {
+              "source": "model_evaluation.rst",
+              "section": "Dummy estimators",
+              "score": 0.621
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Misleading values on strongly correlated features",
+              "score": 0.588
+            },
+            {
+              "source": "model_evaluation.rst",
+              "section": "Balanced accuracy score",
+              "score": 0.577
+            },
+            {
+              "source": "model_evaluation.rst",
+              "section": "Class likelihood ratios",
+              "score": 0.576
+            }
+          ]
+        }
+      ],
+      "assistant_texts": [
+        "**Commencez par standardiser vos données.** C'est la première piste à vérifier, car le MLP est sensible à l'échelle des variables. La documentation recommande un `StandardScaler`, de préférence dans un `Pipeline` (*neural_networks_supervised.rst › Tips on Practical Use*).\n\n```python\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.neural_network import MLPClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# Référence à battre\ndummy = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\n\npipe = make_pipeline(StandardScaler(), MLPClassifier(random_state=0))\ngrid = GridSearchCV(pipe, {\n    \"mlpclassifier__solver\": [\"lbfgs\", \"adam\"],\n    \"mlpclassifier__alpha\": [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6],\n}).fit(X_train, y_train)\n\nprint(\"dummy\", dummy.score(X_test, y_test))\nprint(\"train\", grid.score(X_train, y_train))\nprint(\"test \", grid.score(X_test, y_test))\n```\n\n**Si cela ne suffit pas, dans l'ordre :**\n\n1. **Comparez au `DummyClassifier`.** Un score proche du hasard indique probablement des variables peu utiles, un hyperparamètre mal réglé ou des classes déséquilibrées (*model_evaluation.rst › Dummy estimators*).\n2. **Regardez aussi le score d'entraînement.** S'il est bas comme celui de validation, le modèle sous-apprend (*learning_curve.rst › Validation curve*). Si les deux convergent vers une valeur basse, ajouter des données n'aidera probablement pas beaucoup (*learning_curve.rst › Learning curve*).\n3. **Changez de solveur.** `lbfgs` converge plus vite et mieux sur les petits jeux de données, et `adam` est très robuste sur les plus grands. `sgd` peut les dépasser, mais seulement avec un taux d'apprentissage bien réglé (*neural_networks_supervised.rst › Tips on Practical Use*).\n4. **Ajustez `alpha`.** Cherchez-le par `GridSearchCV`, en général entre 10⁻¹ et 10⁻⁶ (*même section*). Il pénalise les poids élevés (*› Regularization*), donc essayez de le baisser s'il est grand.\n5. **Réglez la taille du réseau et le nombre d'itérations, et testez plusieurs `random_state`.** La fonction de perte n'est pas convexe, donc l'initialisation peut changer le résultat (*neural_networks_supervised.rst › Multi-layer Perceptron*).\n\nLes passages trouvés ne donnent pas de valeur conseillée pour `learning_rate_init`, `max_iter` ou `hidden_layer_sizes`.\n\n**Pour affiner le diagnostic, envoyez-moi :**\n- le code du modèle et du prétraitement ;\n- la taille de `X` et la répartition des classes ;\n- les scores d'entraînement et de validation ;\n- ce que montre votre courbe : le score selon le nombre d'exemples, ou la perte au fil des itérations (`loss_curve_`). Ce sont deux diagnostics différents, et le point 2 concerne le premier cas."
+      ],
+      "answer": "**Commencez par standardiser vos données.** C'est la première piste à vérifier, car le MLP est sensible à l'échelle des variables. La documentation recommande un `StandardScaler`, de préférence dans un `Pipeline` (*neural_networks_supervised.rst › Tips on Practical Use*).\n\n```python\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.neural_network import MLPClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# Référence à battre\ndummy = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\n\npipe = make_pipeline(StandardScaler(), MLPClassifier(random_state=0))\ngrid = GridSearchCV(pipe, {\n    \"mlpclassifier__solver\": [\"lbfgs\", \"adam\"],\n    \"mlpclassifier__alpha\": [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6],\n}).fit(X_train, y_train)\n\nprint(\"dummy\", dummy.score(X_test, y_test))\nprint(\"train\", grid.score(X_train, y_train))\nprint(\"test \", grid.score(X_test, y_test))\n```\n\n**Si cela ne suffit pas, dans l'ordre :**\n\n1. **Comparez au `DummyClassifier`.** Un score proche du hasard indique probablement des variables peu utiles, un hyperparamètre mal réglé ou des classes déséquilibrées (*model_evaluation.rst › Dummy estimators*).\n2. **Regardez aussi le score d'entraînement.** S'il est bas comme celui de validation, le modèle sous-apprend (*learning_curve.rst › Validation curve*). Si les deux convergent vers une valeur basse, ajouter des données n'aidera probablement pas beaucoup (*learning_curve.rst › Learning curve*).\n3. **Changez de solveur.** `lbfgs` converge plus vite et mieux sur les petits jeux de données, et `adam` est très robuste sur les plus grands. `sgd` peut les dépasser, mais seulement avec un taux d'apprentissage bien réglé (*neural_networks_supervised.rst › Tips on Practical Use*).\n4. **Ajustez `alpha`.** Cherchez-le par `GridSearchCV`, en général entre 10⁻¹ et 10⁻⁶ (*même section*). Il pénalise les poids élevés (*› Regularization*), donc essayez de le baisser s'il est grand.\n5. **Réglez la taille du réseau et le nombre d'itérations, et testez plusieurs `random_state`.** La fonction de perte n'est pas convexe, donc l'initialisation peut changer le résultat (*neural_networks_supervised.rst › Multi-layer Perceptron*).\n\nLes passages trouvés ne donnent pas de valeur conseillée pour `learning_rate_init`, `max_iter` ou `hidden_layer_sizes`.\n\n**Pour affiner le diagnostic, envoyez-moi :**\n- le code du modèle et du prétraitement ;\n- la taille de `X` et la répartition des classes ;\n- les scores d'entraînement et de validation ;\n- ce que montre votre courbe : le score selon le nombre d'exemples, ou la perte au fil des itérations (`loss_curve_`). Ce sont deux diagnostics différents, et le point 2 concerne le premier cas.",
+      "num_turns": 7,
+      "duration_ms": 25931
+    },
+    {
+      "id": "q30",
+      "question": "Mon classifieur classe mal, je pense que mes features ne contiennent pas assez d'information. Comment je le vérifie ?",
+      "type": "difficile",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "learning curve validation curve underfitting high bias training score and validation score both low"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curve",
+              "score": 0.841
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Learning curve",
+              "score": 0.721
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curves: plotting scores to evaluate models",
+              "score": 0.673
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curve",
+              "score": 0.671
+            },
+            {
+              "source": "learning_curve.rst",
+              "section": "Validation curves: plotting scores to evaluate models",
+              "score": 0.666
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "permutation_test_score significance of classification score, dependency between features and labels"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.724
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.706
+            },
+            {
+              "source": "cross_validation.rst",
+              "section": "Permutation test score",
+              "score": 0.7
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.696
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.688
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "DummyClassifier baseline chance level compare classifier features not helpful"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "model_evaluation.rst",
+              "section": "Dummy estimators",
+              "score": 0.573
+            },
+            {
+              "source": "model_evaluation.rst",
+              "section": "Dummy estimators",
+              "score": 0.552
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Misleading values on strongly correlated features",
+              "score": 0.54
+            },
+            {
+              "source": "ensemble.rst",
+              "section": "GradientBoostingClassifier and GradientBoostingRegressor",
+              "score": 0.536
+            },
+            {
+              "source": "model_evaluation.rst",
+              "section": "Class likelihood ratios",
+              "score": 0.536
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "mutual_info_classif f_classif univariate feature selection mutual information dependency"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "feature_selection.rst",
+              "section": "Univariate feature selection",
+              "score": 0.754
+            },
+            {
+              "source": "clustering.rst",
+              "section": "Mutual Information based scores",
+              "score": 0.63
+            },
+            {
+              "source": "feature_selection.rst",
+              "section": "Univariate feature selection",
+              "score": 0.62
+            },
+            {
+              "source": "clustering.rst",
+              "section": "Mutual Information based scores",
+              "score": 0.607
+            },
+            {
+              "source": "svm.rst",
+              "section": "Multi-class classification",
+              "score": 0.599
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "permutation_importance held-out set feature importance low for bad model correlated features"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.698
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Misleading values on strongly correlated features",
+              "score": 0.685
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.684
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.664
+            },
+            {
+              "source": "permutation_importance.rst",
+              "section": "Permutation feature importance",
+              "score": 0.662
+            }
+          ]
+        }
+      ],
+      "assistant_texts": [
+        "Aucun test ne prouve à lui seul que les features manquent d'information : un mauvais score peut aussi venir du modèle. Il faut donc écarter les autres causes, dans cet ordre.\n\n**1. Comparer à une baseline (`DummyClassifier`)**\n\nUne exactitude trop proche du hasard signale un problème : features peu utiles, mais aussi hyperparamètre mal réglé ou classes déséquilibrées. *(model_evaluation.rst › Dummy estimators)*\n\n**2. Comparer les scores d'entraînement et de validation**\n\n- **Les deux sont bas** : sous-apprentissage. Votre hypothèse reste possible, mais le modèle peut aussi être trop simple.\n- **Entraînement haut, validation basse** : surapprentissage, ce qui n'indique pas en soi un manque d'information. *(learning_curve.rst › Validation curve)*\n- **Les deux convergent vers une valeur basse quand les données augmentent** : ajouter des données n'aidera probablement pas beaucoup. *(learning_curve.rst › Learning curve)*\n\n**3. Faire un test de permutation (`permutation_test_score`)**\n\nC'est le test le plus proche de votre question. *(cross_validation.rst › Permutation test score)*\n\n- **p-value basse** : des éléments indiquent une dépendance réelle entre features et cible, que le modèle a su exploiter. Cela ne dit pas que l'information est *suffisante*.\n- **p-value haute** : soit cette dépendance n'existe pas, soit le modèle n'a pas su l'utiliser. Refaites alors le test avec un estimateur plus adapté.\n\n**4. Examiner chaque feature**\n\n`f_classif` estime la dépendance linéaire. `mutual_info_classif` capte tout type de dépendance, mais demande plus d'échantillons. *(feature_selection.rst › Univariate feature selection)* Ces scores sont univariés : ils ne voient pas une information portée seulement par une combinaison de features (remarque de ma part, hors des passages consultés).\n\n**À éviter :** conclure à partir de `permutation_importance` sur votre modèle actuel. Une feature peu importante pour un mauvais modèle peut être très importante pour un bon. *(permutation_importance.rst › Permutation feature importance)* Les features corrélées peuvent aussi paraître inutiles à tort. *(permutation_importance.rst › Misleading values on strongly correlated features)*\n\nVoici un script de départ, que j'ai écrit sans l'exécuter. Il suppose des features numériques sans valeurs manquantes :\n\n```python\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.feature_selection import mutual_info_classif\nfrom sklearn.model_selection import cross_validate, permutation_test_score\n\nscoring = \"balanced_accuracy\"\nmodels = {\n    \"dummy\": DummyClassifier(strategy=\"most_frequent\"),\n    \"actuel\": clf,  # votre modèle\n    \"forêt\": RandomForestClassifier(min_samples_leaf=5, random_state=0),\n}\n\nfor name, m in models.items():\n    r = cross_validate(m, X, y, cv=5, scoring=scoring, return_train_score=True)\n    print(name, \"train\", r[\"train_score\"].mean(), \"val\", r[\"test_score\"].mean())\n    if name != \"dummy\":\n        _, _, p = permutation_test_score(\n            m, X, y, cv=5, scoring=scoring, n_permutations=100, random_state=0\n        )\n        print(\"  p-value\", p)\n\nprint(mutual_info_classif(X, y, random_state=0))\n```\n\n**Conclusion pratique :** votre hypothèse devient crédible si plusieurs modèles de familles différentes, correctement réglés, plafonnent tous au même score bas. Cela reste un faisceau d'indices : des labels bruités peuvent produire le même plafond. La confirmation la plus directe est d'ajouter une feature pertinente et de voir si le score de validation monte. Ces critères relèvent de mon expérience, pas de la documentation.\n\nSi vous m'envoyez les scores d'entraînement, de validation et de la baseline, avec le type de modèle, le nombre d'échantillons et la répartition des classes, je peux vous aider à trancher."
+      ],
+      "answer": "Aucun test ne prouve à lui seul que les features manquent d'information : un mauvais score peut aussi venir du modèle. Il faut donc écarter les autres causes, dans cet ordre.\n\n**1. Comparer à une baseline (`DummyClassifier`)**\n\nUne exactitude trop proche du hasard signale un problème : features peu utiles, mais aussi hyperparamètre mal réglé ou classes déséquilibrées. *(model_evaluation.rst › Dummy estimators)*\n\n**2. Comparer les scores d'entraînement et de validation**\n\n- **Les deux sont bas** : sous-apprentissage. Votre hypothèse reste possible, mais le modèle peut aussi être trop simple.\n- **Entraînement haut, validation basse** : surapprentissage, ce qui n'indique pas en soi un manque d'information. *(learning_curve.rst › Validation curve)*\n- **Les deux convergent vers une valeur basse quand les données augmentent** : ajouter des données n'aidera probablement pas beaucoup. *(learning_curve.rst › Learning curve)*\n\n**3. Faire un test de permutation (`permutation_test_score`)**\n\nC'est le test le plus proche de votre question. *(cross_validation.rst › Permutation test score)*\n\n- **p-value basse** : des éléments indiquent une dépendance réelle entre features et cible, que le modèle a su exploiter. Cela ne dit pas que l'information est *suffisante*.\n- **p-value haute** : soit cette dépendance n'existe pas, soit le modèle n'a pas su l'utiliser. Refaites alors le test avec un estimateur plus adapté.\n\n**4. Examiner chaque feature**\n\n`f_classif` estime la dépendance linéaire. `mutual_info_classif` capte tout type de dépendance, mais demande plus d'échantillons. *(feature_selection.rst › Univariate feature selection)* Ces scores sont univariés : ils ne voient pas une information portée seulement par une combinaison de features (remarque de ma part, hors des passages consultés).\n\n**À éviter :** conclure à partir de `permutation_importance` sur votre modèle actuel. Une feature peu importante pour un mauvais modèle peut être très importante pour un bon. *(permutation_importance.rst › Permutation feature importance)* Les features corrélées peuvent aussi paraître inutiles à tort. *(permutation_importance.rst › Misleading values on strongly correlated features)*\n\nVoici un script de départ, que j'ai écrit sans l'exécuter. Il suppose des features numériques sans valeurs manquantes :\n\n```python\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.feature_selection import mutual_info_classif\nfrom sklearn.model_selection import cross_validate, permutation_test_score\n\nscoring = \"balanced_accuracy\"\nmodels = {\n    \"dummy\": DummyClassifier(strategy=\"most_frequent\"),\n    \"actuel\": clf,  # votre modèle\n    \"forêt\": RandomForestClassifier(min_samples_leaf=5, random_state=0),\n}\n\nfor name, m in models.items():\n    r = cross_validate(m, X, y, cv=5, scoring=scoring, return_train_score=True)\n    print(name, \"train\", r[\"train_score\"].mean(), \"val\", r[\"test_score\"].mean())\n    if name != \"dummy\":\n        _, _, p = permutation_test_score(\n            m, X, y, cv=5, scoring=scoring, n_permutations=100, random_state=0\n        )\n        print(\"  p-value\", p)\n\nprint(mutual_info_classif(X, y, random_state=0))\n```\n\n**Conclusion pratique :** votre hypothèse devient crédible si plusieurs modèles de familles différentes, correctement réglés, plafonnent tous au même score bas. Cela reste un faisceau d'indices : des labels bruités peuvent produire le même plafond. La confirmation la plus directe est d'ajouter une feature pertinente et de voir si le score de validation monte. Ces critères relèvent de mon expérience, pas de la documentation.\n\nSi vous m'envoyez les scores d'entraînement, de validation et de la baseline, avec le type de modèle, le nombre d'échantillons et la répartition des classes, je peux vous aider à trancher.",
+      "num_turns": 6,
+      "duration_ms": 26628
+    },
+    {
+      "id": "q33",
+      "question": "Je fais de la classification multiclasse, est-ce que je dois encoder mes classes en one-hot ?",
+      "type": "difficile",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "multiclass classification target format y one-hot encoding not needed, all classifiers support multiclass out-of-the-box"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "multiclass.rst",
+              "section": "MultiOutputClassifier",
+              "score": 0.657
+            },
+            {
+              "source": "calibration.rst",
+              "section": "Multiclass support",
+              "score": 0.633
+            },
+            {
+              "source": "multiclass.rst",
+              "section": "Target format",
+              "score": 0.624
+            },
+            {
+              "source": "multiclass.rst",
+              "section": "Multiclass classification",
+              "score": 0.621
+            },
+            {
+              "source": "multiclass.rst",
+              "section": "Target format",
+              "score": 0.621
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "LabelBinarizer LabelEncoder transforming the prediction target y multiclass labels"
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "preprocessing_targets.rst",
+              "section": "LabelBinarizer",
+              "score": 0.737
+            },
+            {
+              "source": "preprocessing_targets.rst",
+              "section": "MultiLabelBinarizer",
+              "score": 0.713
+            },
+            {
+              "source": "preprocessing_targets.rst",
+              "section": "MultiLabelBinarizer",
+              "score": 0.675
+            },
+            {
+              "source": "multiclass.rst",
+              "section": "MultiOutputClassifier",
+              "score": 0.667
+            },
+            {
+              "source": "preprocessing_targets.rst",
+              "section": "Label encoding",
+              "score": 0.66
+            }
+          ]
+        }
+      ],
+      "assistant_texts": [
+        "**Non, pas avec scikit-learn.** Passez directement un vecteur 1D d'étiquettes, même sous forme de chaînes de caractères :\n\n```python\ny = np.array(['apple', 'pear', 'apple', 'orange'])\nclf.fit(X, y)\n```\n\n- **Multiclasse pris en charge nativement :** tous les classifieurs de scikit-learn gèrent le multiclasse sans configuration particulière (`multiclass.rst › Multiclass classification`).\n- **Format de `y` :** un vecteur 1D contenant plus de deux valeurs discrètes est valide, et l'exemple de la documentation utilise justement des chaînes (`multiclass.rst › Target format`).\n- **One-hot de la cible :** `LabelBinarizer` n'est pas nécessaire si l'estimateur prend déjà en charge le multiclasse (`preprocessing_targets.rst › LabelBinarizer`).\n\nLa matrice binaire `(n_samples, n_classes)` figure aussi parmi les représentations multiclasses valides (`multiclass.rst › Target format`), mais elle n'apporte rien ici. Elle sert surtout au **multilabel**, quand un échantillon peut avoir plusieurs étiquettes à la fois. Dans ce cas, utilisez `MultiLabelBinarizer` (`preprocessing_targets.rst › MultiLabelBinarizer`).\n\nTout ceci concerne la cible `y`. Pour des variables catégorielles dans `X`, la question de l'encodage est différente, et je ne l'ai pas cherchée dans la documentation. Si vous utilisez une autre bibliothèque (Keras, PyTorch, etc.), le format attendu peut aussi changer : dites-moi laquelle, le cas échéant."
+      ],
+      "answer": "**Non, pas avec scikit-learn.** Passez directement un vecteur 1D d'étiquettes, même sous forme de chaînes de caractères :\n\n```python\ny = np.array(['apple', 'pear', 'apple', 'orange'])\nclf.fit(X, y)\n```\n\n- **Multiclasse pris en charge nativement :** tous les classifieurs de scikit-learn gèrent le multiclasse sans configuration particulière (`multiclass.rst › Multiclass classification`).\n- **Format de `y` :** un vecteur 1D contenant plus de deux valeurs discrètes est valide, et l'exemple de la documentation utilise justement des chaînes (`multiclass.rst › Target format`).\n- **One-hot de la cible :** `LabelBinarizer` n'est pas nécessaire si l'estimateur prend déjà en charge le multiclasse (`preprocessing_targets.rst › LabelBinarizer`).\n\nLa matrice binaire `(n_samples, n_classes)` figure aussi parmi les représentations multiclasses valides (`multiclass.rst › Target format`), mais elle n'apporte rien ici. Elle sert surtout au **multilabel**, quand un échantillon peut avoir plusieurs étiquettes à la fois. Dans ce cas, utilisez `MultiLabelBinarizer` (`preprocessing_targets.rst › MultiLabelBinarizer`).\n\nTout ceci concerne la cible `y`. Pour des variables catégorielles dans `X`, la question de l'encodage est différente, et je ne l'ai pas cherchée dans la documentation. Si vous utilisez une autre bibliothèque (Keras, PyTorch, etc.), le format attendu peut aussi changer : dites-moi laquelle, le cas échéant.",
+      "num_turns": 3,
+      "duration_ms": 18998
+    },
+    {
+      "id": "q35",
+      "question": "Comment je repère les valeurs aberrantes dans mes données avec scikit-learn ?",
+      "type": "difficile",
+      "model": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false,
+      "tool_calls": [
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "outlier detection overview of estimators IsolationForest LocalOutlierFactor EllipticEnvelope OneClassSVM",
+            "k": 8
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "outlier_detection.rst",
+              "section": "Overview of outlier detection methods",
+              "score": 0.788
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Overview of outlier detection methods",
+              "score": 0.684
+            },
+            {
+              "source": "svm.rst",
+              "section": "Density estimation, novelty detection",
+              "score": 0.684
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty and Outlier Detection",
+              "score": 0.645
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Fitting an elliptic envelope",
+              "score": 0.63
+            },
+            {
+              "source": "array_api.rst",
+              "section": "Estimators",
+              "score": 0.63
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Local Outlier Factor",
+              "score": 0.626
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Local Outlier Factor",
+              "score": 0.621
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "outlier detection vs novelty detection fit_predict predict decision_function contamination parameter",
+            "k": 6
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty and Outlier Detection",
+              "score": 0.747
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty and Outlier Detection",
+              "score": 0.741
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty and Outlier Detection",
+              "score": 0.711
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty and Outlier Detection",
+              "score": 0.71
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Local Outlier Factor",
+              "score": 0.71
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Outlier Detection",
+              "score": 0.702
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "RobustScaler scaling data with outliers",
+            "k": 3
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "preprocessing.rst",
+              "section": "Scaling data with outliers",
+              "score": 0.77
+            },
+            {
+              "source": "linear_model.rst",
+              "section": "Robustness regression: outliers and modeling errors",
+              "score": 0.676
+            },
+            {
+              "source": "covariance.rst",
+              "section": "Robust Covariance Estimation",
+              "score": 0.644
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "Isolation Forest random partitioning path length anomalies high-dimensional",
+            "k": 4
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "outlier_detection.rst",
+              "section": "Isolation Forest",
+              "score": 0.759
+            },
+            {
+              "source": "ensemble.rst",
+              "section": "Random forests and other randomized tree ensembles",
+              "score": 0.59
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Isolation Forest",
+              "score": 0.587
+            },
+            {
+              "source": "ensemble.rst",
+              "section": "Random Forests",
+              "score": 0.581
+            }
+          ]
+        },
+        {
+          "tool": "mcp__sklearn-docs__search_sklearn_docs",
+          "input": {
+            "query": "LocalOutlierFactor n_neighbors choice n_neighbors=20 local and global properties",
+            "k": 4
+          },
+          "is_error": false,
+          "passages": [
+            {
+              "source": "outlier_detection.rst",
+              "section": "Local Outlier Factor",
+              "score": 0.759
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty and Outlier Detection",
+              "score": 0.645
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Local Outlier Factor",
+              "score": 0.633
+            },
+            {
+              "source": "outlier_detection.rst",
+              "section": "Novelty detection with Local Outlier Factor",
+              "score": 0.626
+            }
+          ]
+        }
+      ],
+      "assistant_texts": [
+        "Le plus simple est de commencer par `IsolationForest` : vous l'entraînez sur vos données, et chaque ligne reçoit l'étiquette `1` (normale) ou `-1` (aberrante).\n\n```python\nfrom sklearn.ensemble import IsolationForest\n\n# X : tableau numérique (n_lignes, n_colonnes)\nclf = IsolationForest(contamination=0.05, random_state=0)\nlabels = clf.fit_predict(X)          # -1 = aberrant, 1 = normal\nscores = clf.decision_function(X)    # négatif = aberrant\n\naberrantes = X[labels == -1]\n```\n\n`contamination` contrôle le seuil de décision (*outlier_detection.rst › Novelty and Outlier Detection*). Le `0.05` n'est qu'un exemple : il revient à supposer environ 5 % d'aberrations. Si vous ne connaissez pas cette proportion, triez les lignes par score et examinez d'abord les plus basses.\n\n## Quelle méthode choisir ?\n\n| Méthode | À utiliser quand | Source |\n|---|---|---|\n| `IsolationForest` | Vous avez beaucoup de colonnes. Les anomalies sont isolées en moins de coupes aléatoires. | *outlier_detection.rst › Isolation Forest* |\n| `LocalOutlierFactor` | La densité varie selon les zones. Chaque point est comparé à ses voisins. | *outlier_detection.rst › Local Outlier Factor* |\n| `EllipticEnvelope` | Vos données normales suivent à peu près une loi gaussienne. | *outlier_detection.rst › Fitting an elliptic envelope* |\n| `OneClassSVM` | Rarement ici : elle est sensible aux aberrations et demande un réglage fin de `nu`. | *outlier_detection.rst › Overview of outlier detection methods* |\n\nLes deux premières donnent des résultats raisonnables sur les jeux de données comparés dans la documentation (*même section Overview*).\n\n## Variante avec LOF\n\n```python\nfrom sklearn.neighbors import LocalOutlierFactor\n\nlof = LocalOutlierFactor(n_neighbors=20)\nlabels = lof.fit_predict(X)\nscores = lof.negative_outlier_factor_   # plus bas = plus anormal\n```\n\n`n_neighbors=20` convient en général. Augmentez-le si vous avez plus de 10 % d'aberrations (*outlier_detection.rst › Local Outlier Factor*).\n\n## Points d'attention\n\n- **Nouvelles données :** si votre jeu d'entraînement est propre et que vous voulez tester de nouvelles observations, il s'agit de détection de nouveauté. Avec LOF, il faut alors `novelty=True`, et `predict` ne s'utilise que sur les nouvelles données (*outlier_detection.rst › Novelty and Outlier Detection*).\n- **Mise à l'échelle :** LOF repose sur les voisins, donc des colonnes d'échelles très différentes faussent les distances (remarque de ma part, hors passages consultés). Avec beaucoup d'aberrations, `RobustScaler` est préférable à une normalisation par moyenne et variance (*preprocessing.rst › Scaling data with outliers*).\n- **Interprétation :** un point signalé n'est pas forcément une erreur, car des observations normales mais rares existent aussi (*covariance.rst › Robust Covariance Estimation*). Vérifiez-le avant de le supprimer.\n\nCombien de lignes et de colonnes avez-vous, et vos données sont-elles toutes numériques ? Je pourrai alors vous conseiller une méthode et des réglages plus précis."
+      ],
+      "answer": "Le plus simple est de commencer par `IsolationForest` : vous l'entraînez sur vos données, et chaque ligne reçoit l'étiquette `1` (normale) ou `-1` (aberrante).\n\n```python\nfrom sklearn.ensemble import IsolationForest\n\n# X : tableau numérique (n_lignes, n_colonnes)\nclf = IsolationForest(contamination=0.05, random_state=0)\nlabels = clf.fit_predict(X)          # -1 = aberrant, 1 = normal\nscores = clf.decision_function(X)    # négatif = aberrant\n\naberrantes = X[labels == -1]\n```\n\n`contamination` contrôle le seuil de décision (*outlier_detection.rst › Novelty and Outlier Detection*). Le `0.05` n'est qu'un exemple : il revient à supposer environ 5 % d'aberrations. Si vous ne connaissez pas cette proportion, triez les lignes par score et examinez d'abord les plus basses.\n\n## Quelle méthode choisir ?\n\n| Méthode | À utiliser quand | Source |\n|---|---|---|\n| `IsolationForest` | Vous avez beaucoup de colonnes. Les anomalies sont isolées en moins de coupes aléatoires. | *outlier_detection.rst › Isolation Forest* |\n| `LocalOutlierFactor` | La densité varie selon les zones. Chaque point est comparé à ses voisins. | *outlier_detection.rst › Local Outlier Factor* |\n| `EllipticEnvelope` | Vos données normales suivent à peu près une loi gaussienne. | *outlier_detection.rst › Fitting an elliptic envelope* |\n| `OneClassSVM` | Rarement ici : elle est sensible aux aberrations et demande un réglage fin de `nu`. | *outlier_detection.rst › Overview of outlier detection methods* |\n\nLes deux premières donnent des résultats raisonnables sur les jeux de données comparés dans la documentation (*même section Overview*).\n\n## Variante avec LOF\n\n```python\nfrom sklearn.neighbors import LocalOutlierFactor\n\nlof = LocalOutlierFactor(n_neighbors=20)\nlabels = lof.fit_predict(X)\nscores = lof.negative_outlier_factor_   # plus bas = plus anormal\n```\n\n`n_neighbors=20` convient en général. Augmentez-le si vous avez plus de 10 % d'aberrations (*outlier_detection.rst › Local Outlier Factor*).\n\n## Points d'attention\n\n- **Nouvelles données :** si votre jeu d'entraînement est propre et que vous voulez tester de nouvelles observations, il s'agit de détection de nouveauté. Avec LOF, il faut alors `novelty=True`, et `predict` ne s'utilise que sur les nouvelles données (*outlier_detection.rst › Novelty and Outlier Detection*).\n- **Mise à l'échelle :** LOF repose sur les voisins, donc des colonnes d'échelles très différentes faussent les distances (remarque de ma part, hors passages consultés). Avec beaucoup d'aberrations, `RobustScaler` est préférable à une normalisation par moyenne et variance (*preprocessing.rst › Scaling data with outliers*).\n- **Interprétation :** un point signalé n'est pas forcément une erreur, car des observations normales mais rares existent aussi (*covariance.rst › Robust Covariance Estimation*). Vérifiez-le avant de le supprimer.\n\nCombien de lignes et de colonnes avez-vous, et vos données sont-elles toutes numériques ? Je pourrai alors vous conseiller une méthode et des réglages plus précis.",
+      "num_turns": 6,
+      "duration_ms": 29484
+    }
+  ]
+}
