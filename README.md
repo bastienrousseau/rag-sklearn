@@ -7,7 +7,7 @@ Recherche sémantique dans la documentation de scikit-learn, en français ou en 
 - Pose une question en français ou en anglais, obtiens la bonne section de la doc scikit-learn.
 - **29 questions sur 35 ont une bonne section dans le top 5, 33 sur 35 dans le top 20** (bge-m3 + FAISS).
 - Un jeu de test durci a révélé une faiblesse cachée ; un diagnostic a orienté le changement de modèle, choisi avec une règle écrite avant la mesure.
-- Prochaines étapes : reranker, puis serveur MCP.
+- **Prochaines étapes, en cours :** reranker, serveur MCP.
 
 ## Problème et objectif
 
@@ -136,12 +136,6 @@ Dans `eval/results/` :
 - diagnostic de langue : `diagnostic_langue_q29_q35__intfloat__multilingual-e5-base.json` ;
 - labels relus, avant relecture et niveau fichier : `retrieval__intfloat__multilingual-e5-base__questions_section_relu.json`, `…__questions_section_verifie.json` et `retrieval__intfloat__multilingual-e5-base.json`.
 
-## Ce que j'ai appris
-
-- **Un benchmark par fichier sature vite.** Au niveau fichier, le bon fichier est dans le top 5 pour 28 questions sur 28 : impossible de comparer deux systèmes. Évaluer au niveau section rend l'écart visible (26/28 dans le top 5, labels relus).
-- **Des questions trop faciles cachent les faiblesses.** e5-base trouvait une bonne section dans le top 20 pour les 28 anciennes questions, mais pour une seule des 7 difficiles.
-- **Nettoyer l'ingestion : un gain non concluant.** Figures, citations et listes de liens prenaient de la place dans les chunks sans rien apporter au sens. Je les ai retirées, et chaque chunk reste maintenant dans une seule section, titre en tête. Gain mesuré au niveau fichier : 25/28 au rang 1 avant (commit `6fbe611`), 26/28 après (`28b31ce`). Une question sur 28 : trop peu pour conclure.
-
 ## Limites
 
 - **Petit jeu** : 35 questions avec réponse, dont 7 difficiles. Un écart de quelques questions ne permet pas de conclure.
@@ -168,11 +162,13 @@ Dans `eval/results/` :
 - Les listes générées par Sphinx (tableaux d'API, listes automatiques) sont absentes du corpus : une question dont la réponse n'est que là ne peut pas être retrouvée.
 - Deux modèles testés ; latence mesurée sur une seule machine.
 
-## En cours
+## Prochaines étapes
 
-- Évaluation des 5 questions pièges.
+**En cours :**
+
 - Reranker (cross-encoder) sur le top 20.
 - Serveur MCP pour interroger la doc depuis Claude.
+- Évaluation des 5 questions pièges.
 
 ## Corpus
 
@@ -183,5 +179,4 @@ Documentation de scikit-learn (`doc/modules/*.rst`), licence BSD-3, commit [`dd3
 J'ai utilisé Claude Code (Anthropic) comme assistant : écriture d'une grande partie du code, relecture, vérification des commandes, rédaction de ce README.
 
 - **28 anciennes questions** : j'en ai écrit environ 5, Claude a écrit les autres. Il a proposé les labels, que j'ai relus un par un ; il a aussi cherché, par mots-clés, d'autres sections valables, et donné son avis sur 15 labels.
-- **12 nouvelles questions** (difficiles et pièges) : les idées viennent en majorité de moi, et je les ai formulées avec Claude. q37 a été proposée par Claude. Il a aussi proposé les sections et rédigé les réponses attendues, que j'ai validées avant toute mesure.
-- **Diagnostic de langue** : traductions faites par Claude, validées par moi.
+- **12 nouvelles questions** (difficiles et pièges) : les idées viennent en majorité de moi, et je les ai formulées avec Claude. Il a aussi proposé les sections et rédigé les réponses attendues, que j'ai validées avant toute mesure.
