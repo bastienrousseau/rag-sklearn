@@ -19,3 +19,22 @@ Ces sections n'ont pas été retenues comme labels, mais la décision était ser
 - q19 : l'introduction de `tree.rst` (`Decision Trees`)
 - q25 : `decomposition.rst#Incremental PCA`
 - q28 : `sgd.rst#Classification`
+
+## Questions v2 (q29 à q40)
+
+Fichier : `eval/questions_v2.jsonl`. Il contient les 28 questions relues, inchangées, puis 12 nouvelles questions : 7 difficiles (q29 à q35) et 5 pièges (q36 à q40). Un piège n'a pas de section : la réponse attendue est que la doc ne répond pas.
+
+- Les idées des nouvelles questions viennent en majorité de moi. Je les ai formulées avec Claude.
+- q37 a été proposée par Claude.
+- Les sections des labels ont été proposées par Claude.
+- La réponse attendue de q31 se déduit du code de la section (`fit`, puis `transform`) : la doc ne dit pas en toutes lettres que `fit` ne modifie pas les données.
+
+### Sections écartées de justesse (v2)
+
+- q29 : `neural_networks_supervised.rst#Algorithms` (décrit les solvers, sans conseil)
+- q29 : `learning_curve.rst#Learning curve` (courbe selon la taille du jeu, pas selon l'entraînement)
+- q33 : `multiclass.rst#Multiclass classification` (ne parle pas de l'encodage)
+- q34 : `metrics.rst#Chi-squared kernel` (le noyau, pas le test)
+- q35 : `outlier_detection.rst#Outlier Detection` (définition seulement)
+- q35 : `clustering.rst#DBSCAN` (marque des outliers, mais c'est un outil de clustering)
+- q35 : `covariance.rst#Robust Covariance Estimation` (ne dit pas comment faire)
