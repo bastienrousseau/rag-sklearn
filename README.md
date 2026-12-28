@@ -1,6 +1,6 @@
 # rag-sklearn
 
-Recherche sémantique dans la documentation de scikit-learn, en français ou en anglais.
+Assistant RAG sur la documentation de scikit-learn : recherche sémantique en français ou en anglais, utilisable depuis Claude via un serveur MCP.
 
 ## En bref
 
@@ -238,6 +238,9 @@ Dans `eval/results/` :
 ## Corpus
 
 Documentation de scikit-learn (`doc/modules/*.rst`), licence BSD-3, commit [`dd348501a4d85c390e6ff7134bfb8d41e893e2de`](https://github.com/scikit-learn/scikit-learn/tree/dd348501a4d85c390e6ff7134bfb8d41e893e2de).
+
+- `data/chunks.jsonl` contient du texte de cette documentation, sous licence BSD-3 : voir `LICENSE-scikit-learn`.
+- Mon code est sous licence MIT : voir `LICENSE`.
 
 ## Part de Claude
 

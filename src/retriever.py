@@ -7,6 +7,7 @@ Tester une question :
 """
 import argparse
 import json
+import textwrap
 from pathlib import Path
 
 import faiss
@@ -88,3 +89,5 @@ if __name__ == "__main__":
     if args.query:
         for r in Retriever(args.model).search(args.query, args.k):
             print(f"{r['score']:.3f}  {r['source']}  |  {r['section']}")
+            body = r["text"].removeprefix(r["section"])  # le chunk commence par le titre
+            print(f"       {textwrap.shorten(body, 300, placeholder=' …')}\n")
