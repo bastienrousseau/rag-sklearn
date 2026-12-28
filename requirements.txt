@@ -5,3 +5,6 @@ transformers==5.27.0
 torch==2.15.0
 faiss-cpu==1.16.1
 numpy==2.4.6
+
+# MCP server
+mcp==2.4.1

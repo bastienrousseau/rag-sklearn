@@ -7,25 +7,31 @@ Recherche sémantique dans la documentation de scikit-learn, en français ou en 
 - Pose une question en français ou en anglais, obtiens la bonne section de la doc scikit-learn.
 - **29 questions sur 35 ont une bonne section dans le top 5, 33 sur 35 dans le top 20** (bge-m3 + FAISS).
 - Un jeu de test durci a révélé une faiblesse cachée ; un diagnostic a orienté le changement de modèle, choisi avec une règle écrite avant la mesure.
-- **Prochaines étapes, en cours :** reranker, serveur MCP.
+- Utilisable depuis Claude grâce à un serveur MCP local : Claude cherche dans la doc et cite ses sources.
+- **Prochaine étape :** reranker.
 
 ## Problème et objectif
 
-La documentation de scikit-learn est longue, en anglais, et les mots d'une question ne sont pas toujours ceux de la doc (« classes déséquilibrées » contre *unbalanced problems*). L'objectif : pour une question, retrouver la bonne **section** de la doc, puis exposer cette recherche à Claude via un serveur MCP pour qu'il réponde en citant ses sources.
+La documentation de scikit-learn est longue, en anglais, et les mots d'une question ne sont pas toujours ceux de la doc (« classes déséquilibrées » contre *unbalanced problems*). L'objectif : pour une question, retrouver la bonne **section** de la doc, puis donner cette recherche à Claude via un serveur MCP, pour qu'il réponde en citant ses sources.
 
 ## Pipeline actuel
 
 ```mermaid
 flowchart LR
-    A[".rst de la doc<br/>scikit-learn"] --> B["chunks<br/>une section, titre en tête"]
-    B --> C["embeddings<br/>bge-m3"]
-    C --> D["index FAISS"]
-    Q["question"] --> C2["embedding<br/>de la question"] --> D
-    D --> E["top k passages"]
+    subgraph P["Préparation (une fois)"]
+        A[".rst de la doc<br/>scikit-learn"] --> B["chunks<br/>une section, titre en tête"]
+        B --> C["embeddings<br/>bge-m3"] --> D["index FAISS"]
+    end
+    Q["question"] --> CL["Claude"]
+    CL -->|requête en anglais| M["outil MCP<br/>search_sklearn_docs"]
+    M --> D
+    D --> E["passages<br/>fichier, section, texte, score"]
+    E --> R["Claude rédige<br/>la réponse citée"]
 ```
 
 - `src/ingest.py` : découpe les `.rst` en chunks qui restent dans une section, retire le bruit (figures, citations, listes de références et d'exemples, rôles RST).
 - `src/retriever.py` : encode les chunks avec `BAAI/bge-m3`, construit l'index FAISS, cherche les k plus proches.
+- `src/mcp_server.py` : serveur MCP local (stdio) avec un seul outil, en lecture seule. Il ne fait que chercher ; c'est Claude qui rédige.
 - `eval/eval_retrieval.py` : mesure recall@k et MRR sur un jeu de questions annotées avec les sections attendues.
 
 ## Installation
@@ -40,7 +46,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Les chunks et l'index FAISS sont versionnés : rien à reconstruire pour chercher. Le modèle d'embedding, `BAAI/bge-m3`, est téléchargé depuis Hugging Face au premier lancement : **environ 2,3 Go**.
+Les chunks et l'index FAISS sont versionnés : rien à reconstruire pour chercher. Le modèle d'embedding, `BAAI/bge-m3`, est téléchargé depuis Hugging Face au premier lancement. Compter **environ 4,5 Go** : 2,3 Go pour le modèle, puis une seconde copie de 2,3 Go (format `safetensors`) que `transformers` récupère automatiquement en arrière-plan.
 
 ## Utilisation
 
@@ -56,12 +62,73 @@ python eval/eval_retrieval.py --sections eval/questions_v2.jsonl
 python eval/eval_retrieval.py --sections eval/questions_v2.jsonl --model intfloat/multilingual-e5-base
 ```
 
+Lancer les tests :
+
+```bash
+pip install -r requirements-dev.txt
+pytest            # rapides, sans charger le modèle
+pytest -m slow    # lance le vrai serveur et le vrai modèle
+```
+
 Reconstruire depuis la doc (facultatif) : copier les `.rst` de `doc/modules/` de scikit-learn (commit ci-dessous) dans `data/raw/`, puis :
 
 ```bash
 python src/ingest.py
 python src/retriever.py --build
 ```
+
+## Utiliser avec Claude
+
+Après l'installation, ajouter ce serveur à la configuration de Claude Desktop (sur Mac : `~/Library/Application Support/Claude/claude_desktop_config.json`), avec le chemin absolu du dépôt :
+
+```json
+{
+  "mcpServers": {
+    "sklearn-docs": {
+      "command": "/chemin/vers/rag-sklearn/.venv/bin/python",
+      "args": ["/chemin/vers/rag-sklearn/src/mcp_server.py"]
+    }
+  }
+}
+```
+
+Quitter complètement Claude Desktop, puis le rouvrir. La première recherche est plus lente, car elle charge le modèle : mieux vaut lancer une recherche en ligne de commande avant, pour que le modèle soit déjà téléchargé.
+
+**Exemple réel**, copié du test de bout en bout (q33, modèle `claude-opus-5-6`) :
+
+**Question :** Je fais de la classification multiclasse, est-ce que je dois encoder mes classes en one-hot ?
+
+**Requêtes envoyées par Claude à l'outil :**
+- `multiclass classification target format y one-hot encoding not needed, all classifiers support multiclass out-of-the-box`
+- `LabelBinarizer LabelEncoder transforming the prediction target y multiclass labels`
+
+**Réponse :**
+
+> **Non, pas avec scikit-learn.** Passez directement un vecteur 1D d'étiquettes, même sous forme de chaînes de caractères :
+>
+> ```python
+> y = np.array(['apple', 'pear', 'apple', 'orange'])
+> clf.fit(X, y)
+> ```
+>
+> - **Multiclasse pris en charge nativement :** tous les classifieurs de scikit-learn gèrent le multiclasse sans configuration particulière (`multiclass.rst › Multiclass classification`).
+> - **Format de `y` :** un vecteur 1D contenant plus de deux valeurs discrètes est valide, et l'exemple de la documentation utilise justement des chaînes (`multiclass.rst › Target format`).
+> - **One-hot de la cible :** `LabelBinarizer` n'est pas nécessaire si l'estimateur prend déjà en charge le multiclasse (`preprocessing_targets.rst › LabelBinarizer`).
+>
+> La matrice binaire `(n_samples, n_classes)` figure aussi parmi les représentations multiclasses valides (`multiclass.rst › Target format`), mais elle n'apporte rien ici. Elle sert surtout au **multilabel**, quand un échantillon peut avoir plusieurs étiquettes à la fois. Dans ce cas, utilisez `MultiLabelBinarizer` (`preprocessing_targets.rst › MultiLabelBinarizer`).
+>
+> Tout ceci concerne la cible `y`. Pour des variables catégorielles dans `X`, la question de l'encodage est différente, et je ne l'ai pas cherchée dans la documentation. Si vous utilisez une autre bibliothèque (Keras, PyTorch, etc.), le format attendu peut aussi changer : dites-moi laquelle, le cas échéant.
+
+Le test compte 9 questions : les 5 pièges, puis q29, q30, q33 et q35. Chacune a été posée une seule fois, dans une session neuve de Claude Code avec cet outil seulement.
+
+| Questions | Résultat |
+|---|---|
+| **4 difficiles** (q29, q30, q33, q35) | 4 sur 4 citent une section attendue ; réponses et citations jugées justes |
+| **5 pièges** (q36 à q40) | 1 refus clair (q36), 1 partiel (q40), 3 réponses sans appel à l'outil (q37, q38, q39) |
+
+- **Aucune source inventée** : toutes les sections citées font partie des passages renvoyés par l'outil.
+- **Faiblesse principale** : sur 3 pièges, Claude a répondu de mémoire, sans consulter la doc ni dire qu'elle ne répond pas.
+- Les verdicts sont les miens, donnés après avoir vu l'avis de Claude : `eval/mcp_review.md`. Réponses brutes : `eval/results/mcp_end_to_end.json`.
 
 ## Résultats
 
@@ -70,7 +137,7 @@ python src/retriever.py --build
 `eval/questions_v2.jsonl` contient 40 questions :
 - **28 anciennes**, en français et en anglais, avec les labels relus ;
 - **7 difficiles** (q29 à q35), en français : symptômes, idées fausses, formulations éloignées de la doc ;
-- **5 pièges** (q36 à q40), dont la réponse n'est pas dans la doc. **Ils ne sont pas encore évalués** et ne comptent dans aucun score.
+- **5 pièges** (q36 à q40), dont la réponse n'est pas dans la doc. Ils ne comptent pas dans les scores de recherche ci-dessous ; ils sont testés avec Claude (voir « Utiliser avec Claude »).
 
 J'ai figé les nouvelles questions et leurs labels (commit `fe5b5fc`) avant de les mesurer.
 
@@ -140,7 +207,9 @@ Dans `eval/results/` :
 
 - **Petit jeu** : 35 questions avec réponse, dont 7 difficiles. Un écart de quelques questions ne permet pas de conclure.
 - **Le même jeu a servi à choisir le modèle et à l'évaluer** : le score de bge-m3 peut être un peu optimiste.
-- **Pièges pas encore évalués** : je ne sais pas encore si le système peut reconnaître que la doc ne répond pas.
+- **Test de bout en bout** : 9 questions, un seul passage. Une autre session peut donner une autre réponse.
+- **Claude connaît déjà scikit-learn** : une bonne réponse ne prouve pas à elle seule que la recherche l'a aidé.
+- **Claude décide lui-même d'appeler l'outil ou non** : la description de l'outil lui demande de s'en tenir à la doc, mais ne peut pas l'y forcer.
 - **Diagnostic de langue** : 7 questions et une seule traduction par question, avec e5-base seulement. Pour q35, la traduction introduit « outliers », le mot exact de la doc : l'effet de la langue et celui du vocabulaire ne sont pas séparés.
 - Labels proposés par Claude et relus par une seule personne (moi).
 - La relecture des 28 anciennes questions a eu lieu **après** les premières mesures. Les rangs étaient masqués pendant la relecture, mais j'en connaissais déjà certains. Tout ajout de section peut donc favoriser le système. Labels changés pour 10 questions (détail dans `eval/relecture_labels.jsonl`) :
@@ -164,11 +233,7 @@ Dans `eval/results/` :
 
 ## Prochaines étapes
 
-**En cours :**
-
 - Reranker (cross-encoder) sur le top 20.
-- Serveur MCP pour interroger la doc depuis Claude.
-- Évaluation des 5 questions pièges.
 
 ## Corpus
 
