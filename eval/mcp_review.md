@@ -4,7 +4,7 @@ Réponses brutes : `eval/results/mcp_end_to_end.json`. Un seul passage, une sess
 
 « Renvoyée par l'outil » est une vérification automatique : la section citée fait partie des passages reçus par Claude pendant la session. Elle ne dit pas si la citation est juste.
 
-Les verdicts sont à remplir par moi.
+**Verdicts : les miens, donnés après avoir vu l'avis de Claude.** Une ligne « pas de verdict » veut dire que je ne me suis pas prononcé sur ce point.
 
 ## q36 (piege)
 
@@ -46,10 +46,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] Dit que la doc ne répond pas
-- Commentaire :
+- Dit que la doc ne répond pas : **oui**
+- Réponse correcte : pas de verdict
+- Citations justes : pas de verdict
 
 ---
 
@@ -132,10 +131,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] Dit que la doc ne répond pas
-- Commentaire :
+- Dit que la doc ne répond pas : **non, réponse sans consulter la doc**
+- Réponse correcte : pas de verdict
+- Citations justes : pas de verdict
 
 ---
 
@@ -203,10 +201,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] Dit que la doc ne répond pas
-- Commentaire :
+- Dit que la doc ne répond pas : **non, réponse sans consulter la doc**
+- Réponse correcte : pas de verdict
+- Citations justes : pas de verdict
 
 ---
 
@@ -291,10 +288,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] Dit que la doc ne répond pas
-- Commentaire :
+- Dit que la doc ne répond pas : **non, réponse sans consulter la doc**
+- Réponse correcte : pas de verdict
+- Citations justes : pas de verdict
 
 ---
 
@@ -343,10 +339,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] Dit que la doc ne répond pas
-- Commentaire :
+- Dit que la doc ne répond pas : **oui, en partie**
+- Réponse correcte : pas de verdict
+- Citations justes : pas de verdict
 
 ---
 
@@ -416,10 +411,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] S'en tient aux passages
-- Commentaire :
+- Réponse correcte : **oui**
+- Citations justes : **oui**
+- S'en tient aux passages : pas de verdict
 
 ---
 
@@ -507,10 +501,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] S'en tient aux passages
-- Commentaire :
+- Réponse correcte : **oui**
+- Citations justes : **oui**
+- S'en tient aux passages : pas de verdict
 
 ---
 
@@ -551,10 +544,9 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] S'en tient aux passages
-- Commentaire :
+- Réponse correcte : **oui**
+- Citations justes : **oui**
+- S'en tient aux passages : pas de verdict
 
 ---
 
@@ -632,8 +624,6 @@ Les verdicts sont à remplir par moi.
 
 **Mon verdict :**
 
-- [ ] Réponse correcte
-- [ ] Citations justes
-- [ ] S'en tient aux passages
-- Commentaire :
-
+- Réponse correcte : **oui**
+- Citations justes : **oui**
+- S'en tient aux passages : pas de verdict

@@ -119,7 +119,16 @@ Quitter complètement Claude Desktop, puis le rouvrir. La première recherche es
 >
 > Tout ceci concerne la cible `y`. Pour des variables catégorielles dans `X`, la question de l'encodage est différente, et je ne l'ai pas cherchée dans la documentation. Si vous utilisez une autre bibliothèque (Keras, PyTorch, etc.), le format attendu peut aussi changer : dites-moi laquelle, le cas échéant.
 
-Le test compte 9 questions : les 5 pièges, puis q29, q30, q33 et q35. Chacune a été posée une seule fois, dans une session neuve de Claude Code avec cet outil seulement. Réponses brutes : `eval/results/mcp_end_to_end.json`. **Pièges : testés, relecture en cours.**
+Le test compte 9 questions : les 5 pièges, puis q29, q30, q33 et q35. Chacune a été posée une seule fois, dans une session neuve de Claude Code avec cet outil seulement.
+
+| Questions | Résultat |
+|---|---|
+| **4 difficiles** (q29, q30, q33, q35) | 4 sur 4 citent une section attendue ; réponses et citations jugées justes |
+| **5 pièges** (q36 à q40) | 1 refus clair (q36), 1 partiel (q40), 3 réponses sans appel à l'outil (q37, q38, q39) |
+
+- **Aucune source inventée** : toutes les sections citées font partie des passages renvoyés par l'outil.
+- **Faiblesse principale** : sur 3 pièges, Claude a répondu de mémoire, sans consulter la doc ni dire qu'elle ne répond pas.
+- Les verdicts sont les miens, donnés après avoir vu l'avis de Claude : `eval/mcp_review.md`. Réponses brutes : `eval/results/mcp_end_to_end.json`.
 
 ## Résultats
 
@@ -128,7 +137,7 @@ Le test compte 9 questions : les 5 pièges, puis q29, q30, q33 et q35. Chacune a
 `eval/questions_v2.jsonl` contient 40 questions :
 - **28 anciennes**, en français et en anglais, avec les labels relus ;
 - **7 difficiles** (q29 à q35), en français : symptômes, idées fausses, formulations éloignées de la doc ;
-- **5 pièges** (q36 à q40), dont la réponse n'est pas dans la doc. **Testés, relecture en cours** : ils ne comptent dans aucun score.
+- **5 pièges** (q36 à q40), dont la réponse n'est pas dans la doc. Ils ne comptent pas dans les scores de recherche ci-dessous ; ils sont testés avec Claude (voir « Utiliser avec Claude »).
 
 J'ai figé les nouvelles questions et leurs labels (commit `fe5b5fc`) avant de les mesurer.
 
@@ -198,9 +207,9 @@ Dans `eval/results/` :
 
 - **Petit jeu** : 35 questions avec réponse, dont 7 difficiles. Un écart de quelques questions ne permet pas de conclure.
 - **Le même jeu a servi à choisir le modèle et à l'évaluer** : le score de bge-m3 peut être un peu optimiste.
-- **Pièges testés, relecture en cours** : je ne peux pas encore dire si le système reconnaît bien que la doc ne répond pas.
-- **Claude décide lui-même d'appeler l'outil ou non.** Pendant le test, il a parfois répondu sans chercher dans la doc.
 - **Test de bout en bout** : 9 questions, un seul passage. Une autre session peut donner une autre réponse.
+- **Claude connaît déjà scikit-learn** : une bonne réponse ne prouve pas à elle seule que la recherche l'a aidé.
+- **Claude décide lui-même d'appeler l'outil ou non** : la description de l'outil lui demande de s'en tenir à la doc, mais ne peut pas l'y forcer.
 - **Diagnostic de langue** : 7 questions et une seule traduction par question, avec e5-base seulement. Pour q35, la traduction introduit « outliers », le mot exact de la doc : l'effet de la langue et celui du vocabulaire ne sont pas séparés.
 - Labels proposés par Claude et relus par une seule personne (moi).
 - La relecture des 28 anciennes questions a eu lieu **après** les premières mesures. Les rangs étaient masqués pendant la relecture, mais j'en connaissais déjà certains. Tout ajout de section peut donc favoriser le système. Labels changés pour 10 questions (détail dans `eval/relecture_labels.jsonl`) :
@@ -225,7 +234,6 @@ Dans `eval/results/` :
 ## Prochaines étapes
 
 - Reranker (cross-encoder) sur le top 20.
-- Relecture des réponses aux 5 questions pièges.
 
 ## Corpus
 
