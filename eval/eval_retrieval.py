@@ -16,12 +16,13 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # retriever.py lives in src/
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))  # retriever.py lives in src/
 from retriever import MODEL_NAME, Retriever
 
-QUESTIONS_FILE = Path("eval/questions.jsonl")
-SECTIONS_FILE = Path("eval/questions_section.jsonl")
-RESULTS_DIR = Path("eval/results")
+QUESTIONS_FILE = ROOT / "eval" / "questions.jsonl"
+SECTIONS_FILE = ROOT / "eval" / "questions_section.jsonl"
+RESULTS_DIR = ROOT / "eval" / "results"
 KS = (1, 5, 10, 20)
 
 

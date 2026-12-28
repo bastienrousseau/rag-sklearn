@@ -5,11 +5,10 @@
 """
 import argparse
 import json
-from pathlib import Path
 
-from retriever import MODEL_NAME, Retriever
+from retriever import MODEL_NAME, ROOT, Retriever
 
-QUESTIONS_FILE = Path("eval/questions.jsonl")
+QUESTIONS_FILE = ROOT / "eval" / "questions.jsonl"
 
 
 def main():

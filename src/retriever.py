@@ -13,8 +13,9 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-CHUNKS_FILE = Path("data/chunks.jsonl")
-INDEX_DIR = Path("data/index")
+ROOT = Path(__file__).resolve().parent.parent
+CHUNKS_FILE = ROOT / "data" / "chunks.jsonl"
+INDEX_DIR = ROOT / "data" / "index"
 MODEL_NAME = "intfloat/multilingual-e5-base"
 
 # Certains modèles attendent un préfixe différent pour la question et le passage.
