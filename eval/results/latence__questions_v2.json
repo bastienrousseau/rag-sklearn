@@ -1,0 +1,29 @@
+{
+  "note": "Latence par question, apres une requete de chauffe, 35 questions, 2 passages, sur un seul Mac.",
+  "rows": [
+    {
+      "model": "intfloat/multilingual-e5-base",
+      "passage": 1,
+      "mediane_ms": 11.7,
+      "moyenne_ms": 13.9
+    },
+    {
+      "model": "intfloat/multilingual-e5-base",
+      "passage": 2,
+      "mediane_ms": 11.3,
+      "moyenne_ms": 11.2
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "passage": 1,
+      "mediane_ms": 33.7,
+      "moyenne_ms": 35.1
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "passage": 2,
+      "mediane_ms": 32.5,
+      "moyenne_ms": 33.4
+    }
+  ]
+}

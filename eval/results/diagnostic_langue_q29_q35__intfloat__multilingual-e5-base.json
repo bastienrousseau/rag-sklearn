@@ -1,0 +1,140 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "level": "section",
+  "note": "Diagnostic, ne remplace pas les scores du jeu v2. Rangs sur les 1329 chunks.",
+  "rows": [
+    {
+      "id": "q29",
+      "fr": {
+        "question": "Mon MLPClassifier n'apprend rien, la courbe d'apprentissage ne décolle jamais. Que faire ?",
+        "rank": 178,
+        "rank_par_section": {
+          "neural_networks_supervised.rst#Tips on Practical Use": 178
+        }
+      },
+      "en": {
+        "question": "My MLPClassifier isn't learning anything, the learning curve never takes off. What should I do?",
+        "rank": 244,
+        "rank_par_section": {
+          "neural_networks_supervised.rst#Tips on Practical Use": 244
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "fr": {
+        "question": "Mon classifieur classe mal, je pense que mes features ne contiennent pas assez d'information. Comment je le vérifie ?",
+        "rank": 169,
+        "rank_par_section": {
+          "cross_validation.rst#Permutation test score": 169
+        }
+      },
+      "en": {
+        "question": "My classifier performs poorly, I think my features don't contain enough information. How do I check that?",
+        "rank": 104,
+        "rank_par_section": {
+          "cross_validation.rst#Permutation test score": 104
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "fr": {
+        "question": "J'appelle fit sur mon StandardScaler, mais mes données ne changent pas. Le paramètre with_std ne marche pas ?",
+        "rank": 5,
+        "rank_par_section": {
+          "preprocessing.rst#Standardization, or mean removal and variance scaling": 5
+        }
+      },
+      "en": {
+        "question": "I call fit on my StandardScaler, but my data doesn't change. Is the with_std parameter not working?",
+        "rank": 2,
+        "rank_par_section": {
+          "preprocessing.rst#Standardization, or mean removal and variance scaling": 2
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "fr": {
+        "question": "Il manque des labels dans une partie de mes données, comment j'entraîne quand même mon classifieur ?",
+        "rank": 21,
+        "rank_par_section": {
+          "semi_supervised.rst#Semi-supervised learning": 68,
+          "semi_supervised.rst#Self Training": 21,
+          "semi_supervised.rst#Label Propagation": 250
+        }
+      },
+      "en": {
+        "question": "Some of my data is missing labels, how do I still train my classifier?",
+        "rank": 2,
+        "rank_par_section": {
+          "semi_supervised.rst#Semi-supervised learning": 36,
+          "semi_supervised.rst#Self Training": 2,
+          "semi_supervised.rst#Label Propagation": 212
+        }
+      }
+    },
+    {
+      "id": "q33",
+      "fr": {
+        "question": "Je fais de la classification multiclasse, est-ce que je dois encoder mes classes en one-hot ?",
+        "rank": 130,
+        "rank_par_section": {
+          "multiclass.rst#Target format": 130,
+          "preprocessing_targets.rst#LabelBinarizer": 231
+        }
+      },
+      "en": {
+        "question": "I'm doing multiclass classification, do I have to one-hot encode my classes?",
+        "rank": 131,
+        "rank_par_section": {
+          "multiclass.rst#Target format": 131,
+          "preprocessing_targets.rst#LabelBinarizer": 144
+        }
+      }
+    },
+    {
+      "id": "q34",
+      "fr": {
+        "question": "Je veux utiliser le chi deux pour évaluer mon modèle, mais ça plante sur mes données. Pourquoi ?",
+        "rank": 91,
+        "rank_par_section": {
+          "feature_selection.rst#Univariate feature selection": 91
+        }
+      },
+      "en": {
+        "question": "I want to use chi-squared to evaluate my model, but it crashes on my data. Why?",
+        "rank": 34,
+        "rank_par_section": {
+          "feature_selection.rst#Univariate feature selection": 34
+        }
+      }
+    },
+    {
+      "id": "q35",
+      "fr": {
+        "question": "Comment je repère les valeurs aberrantes dans mes données avec scikit-learn ?",
+        "rank": 36,
+        "rank_par_section": {
+          "outlier_detection.rst#Novelty and Outlier Detection": 36,
+          "outlier_detection.rst#Overview of outlier detection methods": 273,
+          "outlier_detection.rst#Fitting an elliptic envelope": 287,
+          "outlier_detection.rst#Isolation Forest": 869,
+          "outlier_detection.rst#Local Outlier Factor": 119
+        }
+      },
+      "en": {
+        "question": "How do I spot outliers in my data with scikit-learn?",
+        "rank": 1,
+        "rank_par_section": {
+          "outlier_detection.rst#Novelty and Outlier Detection": 1,
+          "outlier_detection.rst#Overview of outlier detection methods": 8,
+          "outlier_detection.rst#Fitting an elliptic envelope": 5,
+          "outlier_detection.rst#Isolation Forest": 65,
+          "outlier_detection.rst#Local Outlier Factor": 11
+        }
+      }
+    }
+  ]
+}
