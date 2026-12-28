@@ -1,0 +1,28 @@
+{"id": "q01", "verdicts": {"grid_search.rst#Exhaustive Grid Search": "oui", "grid_search.rst#Randomized Parameter Optimization": "oui"}, "ajouts": [], "remarque": "", "avis_claude": true}
+{"id": "q02", "verdicts": {"cross_validation.rst#Computing cross-validated metrics": "oui"}, "ajouts": [], "remarque": "", "avis_claude": true}
+{"id": "q03", "verdicts": {"cross_validation.rst#Group K-fold": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q04", "verdicts": {"permutation_importance.rst#Misleading values on strongly correlated features": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q05", "verdicts": {"calibration.rst#Sigmoid": "oui", "calibration.rst#Isotonic": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q06", "verdicts": {"classification_threshold.rst#Post-tuning the decision threshold": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q07", "verdicts": {"decomposition.rst#Exact PCA and probabilistic interpretation": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q08", "verdicts": {"linear_model.rst#Elastic-Net": "oui"}, "ajouts": [], "remarque": "", "avis_claude": true}
+{"id": "q09", "verdicts": {"clustering.rst#Silhouette Coefficient": "oui", "clustering.rst#Calinski-Harabasz Index": "oui", "clustering.rst#Davies-Bouldin Index": "oui"}, "ajouts": [], "remarque": "", "avis_claude": true}
+{"id": "q10", "verdicts": {"permutation_importance.rst#Relation to impurity-based importance in trees": "oui"}, "ajouts": ["ensemble.rst#Feature importance evaluation"], "remarque": "", "avis_claude": true}
+{"id": "q11", "verdicts": {"preprocessing.rst#Scaling data with outliers": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q12", "verdicts": {"compose.rst#ColumnTransformer for heterogeneous data": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q13", "verdicts": {"compose.rst#Usage": "oui"}, "ajouts": [], "remarque": "« Usage » désigne deux sections de compose.rst (Pipeline et FeatureUnion) ; seule celle de Pipeline est valable, risque de faux positif. Vérifié : le chunk compté juste est compose-007 (Pipeline).", "avis_claude": false}
+{"id": "q14", "verdicts": {"compose.rst#Caching transformers: avoid repeated computation": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q15", "verdicts": {"ensemble.rst#Missing values support": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q16", "verdicts": {"impute.rst#Marking imputed values": "oui"}, "ajouts": ["impute.rst#Imputation of missing values"], "remarque": "", "avis_claude": false}
+{"id": "q17", "verdicts": {"cross_validation.rst#Time Series Split": "oui"}, "ajouts": ["cross_validation.rst#Cross validation of time series data"], "remarque": "Label élargi après avoir vu le résultat.", "avis_claude": true}
+{"id": "q18", "verdicts": {"svm.rst#Unbalanced problems": "oui"}, "ajouts": ["svm.rst#Tips on Practical Use"], "remarque": "", "avis_claude": false}
+{"id": "q19", "verdicts": {"tree.rst#Minimal Cost-Complexity Pruning": "oui", "tree.rst#Tips on practical use": "oui"}, "ajouts": [], "remarque": "", "avis_claude": true}
+{"id": "q20", "verdicts": {"df_output_transform.rst#Introducing the `set_output` API": "oui"}, "ajouts": [], "remarque": "", "avis_claude": false}
+{"id": "q21", "verdicts": {"grid_search.rst#Composite estimators and parameter spaces": "oui", "compose.rst#Usage": "oui"}, "ajouts": [], "remarque": "Même remarque que q13 sur « Usage ». Vérifié : le chunk compté juste est compose-008 (Pipeline).", "avis_claude": true}
+{"id": "q22", "verdicts": {"ensemble.rst#Missing values support": "oui", "impute.rst#Imputation of missing values": "non"}, "ajouts": [], "remarque": "", "avis_claude": true}
+{"id": "q23", "verdicts": {"calibration.rst#Calibrating a classifier": "non", "classification_threshold.rst#Post-tuning the decision threshold": "oui"}, "ajouts": ["classification_threshold.rst#Tuning the decision threshold for class prediction"], "remarque": "", "avis_claude": true}
+{"id": "q24", "verdicts": {"feature_selection.rst#Recursive feature elimination": "oui", "cross_validation.rst#Cross-validation: evaluating estimator performance": "non"}, "ajouts": [], "remarque": "cross_validation.rst écartée : validation croisée en général, rien sur le nombre de features.", "avis_claude": true}
+{"id": "q25", "verdicts": {"decomposition.rst#Exact PCA and probabilistic interpretation": "oui", "preprocessing.rst#Standardization, or mean removal and variance scaling": "non", "preprocessing.rst#Scaling data with outliers": "non"}, "ajouts": [], "remarque": "Standardization ne cite pas la PCA. Scaling data with outliers ne dit pas s'il faut standardiser avant une PCA ; c'est le label ajouté le 13/12 après avoir vu un résultat.", "avis_claude": true}
+{"id": "q26", "verdicts": {"cross_validation.rst#Cross-validation: evaluating estimator performance": "oui"}, "ajouts": ["cross_validation.rst#K-fold"], "remarque": "", "avis_claude": true}
+{"id": "q27", "verdicts": {"gaussian_process.rst#Gaussian Processes": "oui"}, "ajouts": ["gaussian_process.rst#Gaussian Process Regression (GPR)"], "remarque": "", "avis_claude": true}
+{"id": "q28", "verdicts": {"sgd.rst#Tips on Practical Use": "oui"}, "ajouts": [], "remarque": "", "avis_claude": true}

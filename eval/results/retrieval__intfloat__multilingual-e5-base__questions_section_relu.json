@@ -1,0 +1,294 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "level": "section",
+  "metrics": {
+    "recall@1": 0.7142857142857143,
+    "recall@5": 0.9285714285714286,
+    "recall@10": 0.9642857142857143,
+    "recall@20": 1.0,
+    "MRR": 0.811998746867168,
+    "latence_ms": 45.48088242855946
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "Quelle différence entre GridSearchCV et RandomizedSearchCV ?",
+      "rank": 1,
+      "top3": [
+        "grid_search.rst#Randomized Parameter Optimization",
+        "grid_search.rst#Composite estimators and parameter spaces",
+        "grid_search.rst#Exhaustive Grid Search"
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "When I pass cv=5 to cross_val_score, which splitting strategy does it actually use?",
+      "rank": 1,
+      "top3": [
+        "cross_validation.rst#Computing cross-validated metrics",
+        "preprocessing.rst#Target Encoder",
+        "cross_validation.rst#A note on shuffling"
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "J'ai plusieurs mesures par patient, pourquoi on me conseille GroupKFold plutôt qu'un KFold classique ?",
+      "rank": 1,
+      "top3": [
+        "cross_validation.rst#Group K-fold",
+        "cross_validation.rst#StratifiedGroupKFold",
+        "cross_validation.rst#Group K-fold"
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Why does permutation importance say my features are useless when some of them are strongly correlated?",
+      "rank": 1,
+      "top3": [
+        "permutation_importance.rst#Misleading values on strongly correlated features",
+        "permutation_importance.rst#Permutation feature importance",
+        "permutation_importance.rst#Permutation feature importance"
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Pour calibrer un classifieur, c'est quoi la différence entre la méthode sigmoid et isotonic ?",
+      "rank": 1,
+      "top3": [
+        "calibration.rst#Isotonic",
+        "calibration.rst#Isotonic",
+        "calibration.rst#Usage"
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "What does TunedThresholdClassifierCV do compared to a normal classifier?",
+      "rank": 2,
+      "top3": [
+        "classification_threshold.rst#Important notes regarding the internal cross-validation",
+        "classification_threshold.rst#Post-tuning the decision threshold",
+        "classification_threshold.rst#Tuning the decision threshold for class prediction"
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "Est-ce que la PCA de scikit-learn standardise les données toute seule ? Et à quoi sert whiten ?",
+      "rank": 1,
+      "top3": [
+        "decomposition.rst#Exact PCA and probabilistic interpretation",
+        "decomposition.rst#Independent component analysis (ICA)",
+        "array_api.rst#Common estimator checks (for developers)"
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "In ElasticNet, what is l1_ratio for?",
+      "rank": 1,
+      "top3": [
+        "linear_model.rst#Elastic-Net",
+        "linear_model.rst#Binary Case",
+        "decomposition.rst#NMF with the Frobenius norm"
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "Comment évaluer un clustering quand je n'ai pas les vraies étiquettes ?",
+      "rank": 19,
+      "top3": [
+        "clustering.rst#Homogeneity, completeness and V-measure",
+        "clustering.rst#Rand index",
+        "clustering.rst#Fowlkes-Mallows scores"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Is impurity-based feature importance from random forests reliable?",
+      "rank": 1,
+      "top3": [
+        "permutation_importance.rst#Relation to impurity-based importance in trees",
+        "permutation_importance.rst#Relation to impurity-based importance in trees",
+        "ensemble.rst#Feature importance evaluation"
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Mon dataset a pas mal de valeurs aberrantes, quel scaler je devrais utiliser ?",
+      "rank": 3,
+      "top3": [
+        "model_evaluation.rst#String name scorers",
+        "model_evaluation.rst#Which scoring function should I use?",
+        "preprocessing.rst#Scaling data with outliers"
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "My ColumnTransformer drops the columns I didn't list, how do I keep them?",
+      "rank": 1,
+      "top3": [
+        "compose.rst#ColumnTransformer for heterogeneous data",
+        "compose.rst#ColumnTransformer for heterogeneous data",
+        "compose.rst#ColumnTransformer for heterogeneous data"
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Comment je change un paramètre d'une étape précise dans un Pipeline ?",
+      "rank": 1,
+      "top3": [
+        "compose.rst#Usage",
+        "compose.rst#Usage",
+        "compose.rst#Usage"
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "How can I avoid refitting the same transformers every time in a grid search over a pipeline?",
+      "rank": 1,
+      "top3": [
+        "compose.rst#Caching transformers: avoid repeated computation",
+        "compose.rst#Caching transformers: avoid repeated computation",
+        "grid_search.rst#Searching for optimal parameters with successive halving"
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "J'ai des NaN dans mes données, est-ce que HistGradientBoostingClassifier va planter ?",
+      "rank": 4,
+      "top3": [
+        "ensemble.rst#GradientBoostingClassifier and GradientBoostingRegressor",
+        "ensemble.rst#Why it's faster",
+        "ensemble.rst#Categorical Features Support"
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "After imputing, how do I keep track of which values were missing?",
+      "rank": 2,
+      "top3": [
+        "preprocessing.rst#Imputation of missing values",
+        "impute.rst#Imputation of missing values",
+        "impute.rst#Imputation of missing values"
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "Je travaille sur des séries temporelles, comment faire une validation croisée sans utiliser le futur ?",
+      "rank": 1,
+      "top3": [
+        "cross_validation.rst#Cross validation of time series data",
+        "array_api.rst#Tools",
+        "cross_decomposition.rst#PLSCanonical"
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "My SVM ignores the minority class, what parameter can help?",
+      "rank": 1,
+      "top3": [
+        "svm.rst#Tips on Practical Use",
+        "outlier_detection.rst#Novelty Detection",
+        "svm.rst#Support Vector Machines"
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "Mon arbre de décision surapprend, comment le pruner ?",
+      "rank": 1,
+      "top3": [
+        "tree.rst#Tips on practical use",
+        "tree.rst#Mathematical formulation",
+        "tree.rst#Tips on practical use"
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "How do I get a pandas DataFrame instead of a numpy array out of my transformer?",
+      "rank": 2,
+      "top3": [
+        "df_output_transform.rst#Propagation of Feature Names",
+        "df_output_transform.rst#Introducing the `set_output` API",
+        "df_output_transform.rst#Pandas/Polars Output for Transformers with `set_output` API"
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "How do I run a GridSearchCV on the C parameter of a LogisticRegression that sits inside a pipeline?",
+      "rank": 1,
+      "top3": [
+        "compose.rst#Usage",
+        "compose.rst#Usage",
+        "grid_search.rst#Exhaustive Grid Search"
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "Est-ce que je dois imputer mes valeurs manquantes avant un HistGradientBoosting, ou je peux laisser les NaN ?",
+      "rank": 1,
+      "top3": [
+        "ensemble.rst#Missing values support",
+        "ensemble.rst#Missing values support",
+        "ensemble.rst#GradientBoostingClassifier and GradientBoostingRegressor"
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "Should I calibrate my classifier or tune its decision threshold if I care about recall?",
+      "rank": 1,
+      "top3": [
+        "classification_threshold.rst#Tuning the decision threshold for class prediction",
+        "classification_threshold.rst#Tuning the decision threshold for class prediction",
+        "classification_threshold.rst#Tuning the decision threshold for class prediction"
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "Comment choisir automatiquement le bon nombre de features avec de la validation croisée ?",
+      "rank": 1,
+      "top3": [
+        "feature_selection.rst#Recursive feature elimination",
+        "array_api.rst#Tools",
+        "feature_selection.rst#"
+      ]
+    },
+    {
+      "id": "q25",
+      "question": "Do I need to scale my features before applying PCA?",
+      "rank": 2,
+      "top3": [
+        "preprocessing.rst#Scaling data with outliers",
+        "decomposition.rst#Exact PCA and probabilistic interpretation",
+        "decomposition.rst#Incremental PCA"
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "Explique moi simplement le fonctionnement de la validation croisée",
+      "rank": 1,
+      "top3": [
+        "cross_validation.rst#Cross-validation: evaluating estimator performance",
+        "cross_validation.rst#Cross-validation: evaluating estimator performance",
+        "calibration.rst#Usage"
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "Comment fonctionne un processus gaussien?",
+      "rank": 1,
+      "top3": [
+        "gaussian_process.rst#Gaussian Processes",
+        "gaussian_process.rst#References",
+        "gaussian_process.rst#Gaussian Process Classification (GPC)"
+      ]
+    },
+    {
+      "id": "q28",
+      "question": "How to use SGD on clean data?",
+      "rank": 10,
+      "top3": [
+        "sgd.rst#Classification",
+        "sgd.rst#Stochastic Gradient Descent",
+        "neural_networks_supervised.rst#Tips on Practical Use"
+      ]
+    }
+  ]
+}
