@@ -16,7 +16,7 @@ from sentence_transformers import SentenceTransformer
 ROOT = Path(__file__).resolve().parent.parent
 CHUNKS_FILE = ROOT / "data" / "chunks.jsonl"
 INDEX_DIR = ROOT / "data" / "index"
-MODEL_NAME = "intfloat/multilingual-e5-base"
+MODEL_NAME = "BAAI/bge-m3"
 
 # Certains modèles attendent un préfixe différent pour la question et le passage.
 PREFIXES = {
