@@ -1,6 +1,6 @@
 """Vérifie un fichier de questions : JSON valide, champs présents, ids uniques, sections existantes.
 
-Usage : python eval/check_questions.py [eval/questions_v2.jsonl]
+Usage : python eval/check_questions.py [eval/questions/questions_v2.jsonl]
 """
 import json
 import sys
@@ -41,7 +41,7 @@ def check(path):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "eval" / "questions_v2.jsonl"
+    path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "eval" / "questions" / "questions_v2.jsonl"
     n, errors = check(path)
     for e in errors:
         print(e)

@@ -1,7 +1,7 @@
 """Taille des chunks en tokens, telle que le modèle d'embedding la voit.
 
-    python src/token_stats.py
-    python src/token_stats.py --model BAAI/bge-m3
+    python eval/token_stats.py
+    python eval/token_stats.py --model BAAI/bge-m3
 
 Compte exactement le texte encodé par build_index (préfixe + section + texte,
 tokens spéciaux compris) et signale les chunks qui dépassent la limite du modèle
@@ -9,9 +9,12 @@ tokens spéciaux compris) et signale les chunks qui dépassent la limite du mod�
 """
 import argparse
 import statistics
+import sys
+from pathlib import Path
 
 from sentence_transformers import SentenceTransformer
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # retriever.py lives in src/
 from retriever import MODEL_NAME, PREFIXES, load_chunks
 
 

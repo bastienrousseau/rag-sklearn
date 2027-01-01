@@ -8,7 +8,7 @@ Une section est un label valable si elle contient la réponse, avec ces précisi
 2. **Question de choix** (« lequel utiliser ? », « dois-je… ? ») : la section doit aider à choisir, pas seulement décrire une option.
 3. **Question de différence** (« quelle différence entre A et B ? ») : une section qui décrit l'un des deux suffit.
 
-Détail des verdicts : `eval/relecture_labels.jsonl`. Labels relus : `eval/questions_section_relu.jsonl`.
+Détail des verdicts : `eval/relecture/relecture_labels.jsonl`. Labels relus : `eval/questions/questions_section_relu.jsonl`.
 
 ## Sections écartées de justesse
 
@@ -22,7 +22,7 @@ Ces sections n'ont pas été retenues comme labels, mais la décision était ser
 
 ## Questions v2 (q29 à q40)
 
-Fichier : `eval/questions_v2.jsonl`. Il contient les 28 questions relues, inchangées, puis 12 nouvelles questions : 7 difficiles (q29 à q35) et 5 pièges (q36 à q40). Un piège n'a pas de section : la réponse attendue est que la doc ne répond pas.
+Fichier : `eval/questions/questions_v2.jsonl`. Il contient les 28 questions relues, inchangées, puis 12 nouvelles questions : 7 difficiles (q29 à q35) et 5 pièges (q36 à q40). Un piège n'a pas de section : la réponse attendue est que la doc ne répond pas.
 
 - Les idées des nouvelles questions viennent en majorité de moi. Je les ai formulées avec Claude.
 - q37 a été proposée par Claude.
@@ -41,7 +41,7 @@ Fichier : `eval/questions_v2.jsonl`. Il contient les 28 questions relues, inchan
 
 ## Règle de choix du modèle : e5-base ou bge-m3 (écrite avant toute mesure de bge-m3)
 
-bge-m3 remplace e5-base si, sur les 35 questions avec réponse de `eval/questions_v2.jsonl`, les deux conditions sont remplies :
+bge-m3 remplace e5-base si, sur les 35 questions avec réponse de `eval/questions/questions_v2.jsonl`, les deux conditions sont remplies :
 
 1. Il a une bonne section dans le top 20 pour plus de questions qu'e5-base (référence : 29/35).
 2. Son MRR est au moins égal à celui d'e5-base (référence : 0,655, comparé sans arrondi).

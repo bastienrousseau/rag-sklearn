@@ -1,6 +1,6 @@
 # Méthode et détails de l'évaluation
 
-Complément du [README](../README.md). Les chemins partent de la racine du dépôt. Les numéros (q01 à q40) renvoient aux questions de `eval/questions_v2.jsonl`.
+Complément du [README](../README.md). Les chemins partent de la racine du dépôt. Les numéros (q01 à q40) renvoient aux questions de `eval/questions/questions_v2.jsonl`.
 
 ## Objectif et pipeline
 
@@ -23,6 +23,8 @@ flowchart LR
 - `src/retriever.py` : encode les chunks avec `BAAI/bge-m3`, construit l'index FAISS, cherche les k plus proches.
 - `src/mcp_server.py` : serveur MCP local (stdio) avec un seul outil, en lecture seule. Il ne fait que chercher ; c'est Claude qui rédige.
 - `eval/eval_retrieval.py` : mesure recall@k et MRR sur un jeu de questions annotées avec les sections attendues.
+- `eval/check_questions.py`, `eval/inspect_misses.py`, `eval/token_stats.py` : vérification d'un jeu de questions, analyse des questions ratées, taille des chunks en tokens.
+- `eval/questions/` : jeux de questions ; `eval/relecture/` : notes et relecture des labels et des réponses ; `eval/results/` : mesures brutes.
 
 **Installation.** Les chunks et l'index FAISS sont versionnés : rien à reconstruire pour chercher. Le modèle d'embedding, `BAAI/bge-m3`, est téléchargé depuis Hugging Face au premier lancement. Compter **environ 4,5 Go** : 2,3 Go pour le modèle, puis une seconde copie de 2,3 Go (format `safetensors`) que `transformers` récupère automatiquement en arrière-plan.
 
@@ -32,7 +34,7 @@ flowchart LR
 
 ## Jeu de test v2
 
-`eval/questions_v2.jsonl` contient 40 questions :
+`eval/questions/questions_v2.jsonl` contient 40 questions :
 - **28 questions de base**, en français et en anglais, avec les labels relus ;
 - **7 difficiles** (q29 à q35), en français : symptômes, idées fausses, formulations éloignées de la doc ;
 - **5 pièges** (q36 à q40), dont la réponse n'est pas dans la doc. Ils ne comptent pas dans les scores de recherche ; ils sont testés avec Claude (voir « Test de bout en bout »).
@@ -104,7 +106,7 @@ Le test compte 9 questions : les 5 pièges, puis q29, q30, q33 et q35. Chacune a
 
 - **Aucune source inventée** : toutes les sections citées font partie des passages renvoyés par l'outil.
 - **Faiblesse principale** : sur 3 pièges, Claude a répondu de mémoire, sans consulter la doc ni dire qu'elle ne répond pas.
-- Les verdicts sont les miens, donnés après avoir vu l'avis de Claude : `eval/mcp_review.md`. Réponses brutes : `eval/results/mcp_end_to_end.json`.
+- Les verdicts sont les miens, donnés après avoir vu l'avis de Claude : `eval/relecture/mcp_review.md`. Réponses brutes : `eval/results/mcp_end_to_end.json`.
 
 **Exemple réel**, copié du test de bout en bout (q33, modèle `claude-opus-5-6`) :
 
@@ -149,7 +151,7 @@ Dans `eval/results/` :
 - **Claude décide lui-même d'appeler l'outil ou non** : la description de l'outil lui demande de s'en tenir à la doc, mais ne peut pas l'y forcer.
 - **Diagnostic de langue** : 7 questions et une seule traduction par question, avec e5-base seulement. Pour q35, la traduction introduit « outliers », le mot exact de la doc : l'effet de la langue et celui du vocabulaire ne sont pas séparés.
 - Labels proposés par Claude et relus par une seule personne (moi).
-- La relecture des 28 questions de base a eu lieu **après** les premières mesures. Les rangs étaient masqués pendant la relecture, mais j'en connaissais déjà certains. Tout ajout de section peut donc favoriser le système. Labels changés pour 10 questions (détail dans `eval/relecture_labels.jsonl`) :
+- La relecture des 28 questions de base a eu lieu **après** les premières mesures. Les rangs étaient masqués pendant la relecture, mais j'en connaissais déjà certains. Tout ajout de section peut donc favoriser le système. Labels changés pour 10 questions (détail dans `eval/relecture/relecture_labels.jsonl`) :
 
   | Question | Changement | Rang avant → après (e5-base) |
   |---|---|---|
@@ -161,7 +163,7 @@ Dans `eval/results/` :
   | q10, q26, q27 | une section ajoutée chacune | inchangé |
   | q22, q24 | une section retirée chacune | inchangé |
 
-- Règles de labellisation et sections écartées de justesse : `eval/notes.md`.
+- Règles de labellisation et sections écartées de justesse : `eval/relecture/notes.md`.
 - 3 paires de questions se recoupent : q15/q22, q13/q21, q07/q25. Elles comptent comme 6 questions mais testent surtout 3 sujets.
 - L'éval vérifie que la bonne **section** est retrouvée, pas le passage exact qui contient la réponse.
 - `compose.rst` contient deux sections « Usage » (Pipeline et FeatureUnion), que l'ingestion confond. Vérifié pour q13 et q21, avec les deux modèles : le chunk qui donne le rang ne vient jamais de FeatureUnion.
@@ -176,10 +178,10 @@ python src/retriever.py "comment gérer des classes déséquilibrées ?"
 python src/retriever.py "how to scale data with outliers?" -k 10
 
 # évaluer au niveau section, sur le jeu v2
-python eval/eval_retrieval.py --sections eval/questions_v2.jsonl
+python eval/eval_retrieval.py --sections eval/questions/questions_v2.jsonl
 
 # comparer avec l'ancien modèle (son index est aussi versionné)
-python eval/eval_retrieval.py --sections eval/questions_v2.jsonl --model intfloat/multilingual-e5-base
+python eval/eval_retrieval.py --sections eval/questions/questions_v2.jsonl --model intfloat/multilingual-e5-base
 ```
 
 Lancer les tests :

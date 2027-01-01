@@ -1,9 +1,9 @@
-"""Évaluation du retrieval seul : recall@k et MRR sur eval/questions.jsonl.
+"""Évaluation du retrieval seul : recall@k et MRR sur eval/questions/questions.jsonl.
 
     python eval/eval_retrieval.py
     python eval/eval_retrieval.py --model BAAI/bge-m3
-    python eval/eval_retrieval.py --sections   # utilise eval/questions_section.jsonl
-    python eval/eval_retrieval.py --sections eval/questions_section_verifie.jsonl
+    python eval/eval_retrieval.py --sections   # utilise eval/questions/questions_section.jsonl
+    python eval/eval_retrieval.py --sections eval/questions/questions_section_verifie.jsonl
 
 Une question est « trouvée » au rang r si un chunk de l'un de ses fichiers
 sources apparaît en position r. Avec --sections, il faut la bonne section
@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))  # retriever.py lives in src/
 from retriever import MODEL_NAME, Retriever
 
-QUESTIONS_FILE = ROOT / "eval" / "questions.jsonl"
-SECTIONS_FILE = ROOT / "eval" / "questions_section.jsonl"
+QUESTIONS_FILE = ROOT / "eval" / "questions" / "questions.jsonl"
+SECTIONS_FILE = ROOT / "eval" / "questions" / "questions_section.jsonl"
 RESULTS_DIR = ROOT / "eval" / "results"
 KS = (1, 5, 10, 20)
 
@@ -41,7 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=MODEL_NAME)
     ap.add_argument("--sections", nargs="?", const=SECTIONS_FILE, type=Path, metavar="FICHIER",
-                    help="évaluer au niveau section (par défaut eval/questions_section.jsonl)")
+                    help="évaluer au niveau section (par défaut eval/questions/questions_section.jsonl)")
     args = ap.parse_args()
 
     with (args.sections or QUESTIONS_FILE).open(encoding="utf-8") as f:

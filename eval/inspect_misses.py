@@ -1,14 +1,17 @@
 """Affiche, pour chaque question pas trouvée au rang 1, les 3 premiers chunks récupérés.
 
-    python src/inspect_misses.py
-    python src/inspect_misses.py --model BAAI/bge-m3
+    python eval/inspect_misses.py
+    python eval/inspect_misses.py --model BAAI/bge-m3
 """
 import argparse
 import json
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # retriever.py lives in src/
 from retriever import MODEL_NAME, ROOT, Retriever
 
-QUESTIONS_FILE = ROOT / "eval" / "questions.jsonl"
+QUESTIONS_FILE = ROOT / "eval" / "questions" / "questions.jsonl"
 
 
 def main():

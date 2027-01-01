@@ -101,7 +101,7 @@ MRR : moyenne de 1/rang de la première bonne section.
 
 - « Features sans information » et « one-hot en multiclasse » étaient hors du top 20 en recherche directe. Claude connaît déjà scikit-learn, ce qui l'aide à reformuler.
 - Aucune source inventée : toutes les sections citées viennent de l'outil.
-- Les verdicts sont les miens, donnés après avoir vu l'avis de Claude ([fiche de relecture](eval/mcp_review.md)).
+- Les verdicts sont les miens, donnés après avoir vu l'avis de Claude ([fiche de relecture](eval/relecture/mcp_review.md)).
 
 Labels, diagnostic de langue, sources des chiffres et limites détaillées : **[eval/METHODE.md](eval/METHODE.md)**.
 
